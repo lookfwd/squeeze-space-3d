@@ -1,0 +1,466 @@
+{
+ "format": "pantry-design/1",
+ "title": "Example: under-shelf drawer",
+ "about": "A hand-written design file. One shallow drawer hangs under the middle shelf on two runners.",
+ "units": "mm",
+ "up": "z",
+ "stats": {
+  "fit": "3"
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "name": "Pantry cabinet",
+   "kind": "existing",
+   "material": "MDF",
+   "color": "#f3f1ec",
+   "shapes": [
+    {
+     "box": [
+      18,
+      330,
+      790
+     ],
+     "at": [
+      -299.0,
+      165.0,
+      395.0
+     ]
+    },
+    {
+     "box": [
+      18,
+      330,
+      790
+     ],
+     "at": [
+      299.0,
+      165.0,
+      395.0
+     ]
+    },
+    {
+     "box": [
+      616,
+      330,
+      18
+     ],
+     "at": [
+      0,
+      165.0,
+      -9.0
+     ]
+    },
+    {
+     "box": [
+      616,
+      330,
+      18
+     ],
+     "at": [
+      0,
+      165.0,
+      799.0
+     ]
+    },
+    {
+     "box": [
+      616,
+      6,
+      826
+     ],
+     "at": [
+      0,
+      333,
+      395.0
+     ]
+    },
+    {
+     "box": [
+      580,
+      320,
+      18
+     ],
+     "at": [
+      0,
+      170.0,
+      319.0
+     ]
+    },
+    {
+     "box": [
+      580,
+      320,
+      18
+     ],
+     "at": [
+      0,
+      170.0,
+      502.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runner_l",
+   "name": "Drawer runner",
+   "kind": "buy",
+   "buy": "Side-mount drawer runner, 300 mm",
+   "material": "steel",
+   "color": "#b9bcc0",
+   "shapes": [
+    {
+     "box": [
+      12,
+      300,
+      30
+     ],
+     "at": [
+      -200,
+      165,
+      293
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runner_r",
+   "name": "Drawer runner",
+   "kind": "buy",
+   "buy": "Side-mount drawer runner, 300 mm",
+   "material": "steel",
+   "color": "#b9bcc0",
+   "shapes": [
+    {
+     "box": [
+      12,
+      300,
+      30
+     ],
+     "at": [
+      200,
+      165,
+      293
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "name": "Shallow drawer",
+   "kind": "make",
+   "made": "saw, then glue",
+   "material": "birch plywood",
+   "color": "#d8bd8c",
+   "joints": [
+    "drawer_slide"
+   ],
+   "at": [
+    0,
+    10,
+    240
+   ],
+   "shapes": [
+    {
+     "box": [
+      380,
+      300,
+      6
+     ],
+     "at": [
+      0,
+      150,
+      3
+     ]
+    },
+    {
+     "box": [
+      6,
+      300,
+      60
+     ],
+     "at": [
+      -190,
+      150,
+      30
+     ]
+    },
+    {
+     "box": [
+      6,
+      300,
+      60
+     ],
+     "at": [
+      190,
+      150,
+      30
+     ]
+    },
+    {
+     "box": [
+      380,
+      6,
+      60
+     ],
+     "at": [
+      0,
+      297,
+      30
+     ]
+    },
+    {
+     "box": [
+      392,
+      12,
+      66
+     ],
+     "at": [
+      0,
+      -6,
+      33
+     ]
+    }
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "drawer_slide",
+   "type": "slide",
+   "origin": [
+    0,
+    10,
+    240
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": [
+    0,
+    260
+   ],
+   "value": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "tea",
+   "name": "Tea",
+   "on": "drawer",
+   "at": [
+    -110,
+    90,
+    6
+   ],
+   "shapes": [
+    {
+     "box": [
+      130,
+      70,
+      50
+     ],
+     "at": [
+      0,
+      0,
+      25
+     ],
+     "color": "#f0d9a8"
+    },
+    {
+     "box": [
+      110,
+      56,
+      0.8
+     ],
+     "at": [
+      0,
+      0,
+      50.5
+     ],
+     "color": "#5a4630",
+     "text": "Tea",
+     "ink": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "tin",
+   "name": "Tin",
+   "on": "drawer",
+   "at": [
+    60,
+    110,
+    6
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      70,
+      50
+     ],
+     "at": [
+      0,
+      0,
+      25
+     ],
+     "color": "#7a1f2a",
+     "finish": "metal"
+    }
+   ]
+  },
+  {
+   "id": "jar",
+   "name": "Jar",
+   "at": [
+    150,
+    200,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       36,
+       0
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       40,
+       90
+      ],
+      [
+       32,
+       104
+      ]
+     ],
+     "wall": 3,
+     "color": "#eef4f2",
+     "finish": "glass"
+    },
+    {
+     "cylinder": [
+      70,
+      70
+     ],
+     "at": [
+      0,
+      0,
+      40
+     ],
+     "color": "#b8875a"
+    },
+    {
+     "cylinder": [
+      66,
+      14
+     ],
+     "at": [
+      0,
+      0,
+      111
+     ],
+     "color": "#2b2b2d",
+     "finish": "metal"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "from": [
+   18,
+   10
+  ],
+  "at": [
+   0,
+   60,
+   380
+  ],
+  "span": 1500
+ },
+ "scenes": [
+  {
+   "title": "Pull the drawer",
+   "steps": [
+    {
+     "t": 0.3,
+     "for": 1.2,
+     "joint": "drawer_slide",
+     "to": 250
+    },
+    {
+     "t": 1.8,
+     "for": 1.2,
+     "item": "tin",
+     "to": [
+      60,
+      -330,
+      420
+     ],
+     "lift": 40
+    }
+   ]
+  }
+ ],
+ "build": {
+  "about": "Hang one drawer under the middle shelf",
+  "buy": [
+   {
+    "name": "Birch plywood, 6 mm",
+    "size": "610 x 610 mm",
+    "count": 1,
+    "pieces": [
+     "Shallow drawer"
+    ]
+   },
+   {
+    "name": "Wood screws, 3 x 12 mm",
+    "count": 8
+   }
+  ],
+  "tools": [
+   "Hand saw",
+   "Drill",
+   "Wood glue"
+  ],
+  "before": [
+   {
+    "title": "Measure under the shelf",
+    "note": "You need 70 mm clear above the tallest thing on the shelf below."
+   }
+  ],
+  "steps": [
+   {
+    "title": "Start from the empty cabinet",
+    "note": "",
+    "adds": [
+     "cabinet"
+    ]
+   },
+   {
+    "title": "Screw the runners under the shelf",
+    "note": "Parallel, 400 mm apart.",
+    "adds": [
+     "runner_l",
+     "runner_r"
+    ]
+   },
+   {
+    "title": "Make and hang the drawer",
+    "note": "Glue the five boards, let it set, then clip it to the runners.",
+    "adds": [
+     "drawer"
+    ]
+   }
+  ]
+ }
+}

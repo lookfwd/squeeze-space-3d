@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantry Studio</title>
+<meta name="claude:search" content="A 3D viewer for pantry cabinet organizer designs. Pick one of eleven layouts or drop a .pantry.json design file onto the page, then orbit a lit kitchen scene with groceries on the shelves, slide bins and trays, play the scenes, and read the parts list, shopping list and build steps. A furniture and shelf organizer configurator, like a small CAD viewer.">
+<style>
+:root{--bg:#eceae5;--panel:#fbfaf8;--ink:#1d2320;--muted:#667069;--line:#d6d3cc;--accent:#0f6e5a;--accent-ink:#fff;--chip:#eef1ec;--warn:#9a3412;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#15191a;--panel:#1d2223;--ink:#e8ece9;--muted:#9aa5a0;--line:#353c3d;--accent:#5fd1b5;--accent-ink:#0c1f1a;--chip:#273031;--warn:#fdba74}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);overflow:hidden}
+#app{display:grid;grid-template-columns:250px 1fr 340px;height:100%}
+aside{background:var(--panel);overflow:auto;display:flex;flex-direction:column;min-width:0}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+h1{font-size:17px;margin:0;padding:14px 14px 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px}
+.sub{color:var(--muted);font-size:13px;padding:0 14px 10px}
+#list{list-style:none;margin:0;padding:0 8px;display:flex;flex-direction:column;gap:2px}
+#list button{width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px;color:inherit;font:inherit;cursor:pointer}
+#list button:hover{background:var(--chip)}#list button[aria-current=true]{background:var(--accent);color:var(--accent-ink)}
+#list small{display:block;opacity:.75;font-size:12px}
+.drop{margin:12px;border:1.5px dashed var(--line);border-radius:8px;padding:12px;font-size:13px;color:var(--muted);text-align:center}
+.drop button,.btn{font:inherit;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}.btn:disabled{opacity:.5;cursor:default}
+#stage{position:relative;min-width:0;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+#hud>*{pointer-events:auto}#title{font-weight:650;font-size:16px;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:5px 10px;border-radius:6px}
+#hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:4px 8px;border-radius:6px}
+#toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:80%;display:none}
+#over{position:fixed;inset:0;background:color-mix(in srgb,var(--accent) 25%,transparent);border:4px dashed var(--accent);display:none;align-items:center;justify-content:center;font-size:22px;font-weight:650;z-index:9;pointer-events:none}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.tabs button{flex:1;font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.pane{padding:0 14px 20px;display:none}.pane.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips span{background:var(--chip);border-radius:6px;padding:4px 8px;font-size:13px}.chips b{font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+label.sl{display:grid;grid-template-columns:1fr 54px;gap:0 8px;font-size:13px;margin:6px 0}label.sl input{grid-column:1/3;width:100%;accent-color:var(--accent)}label.sl output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+ul.pl{list-style:none;margin:0;padding:0}ul.pl li{display:grid;grid-template-columns:34px 1fr;gap:2px 6px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px;border-radius:4px}
+ul.pl li[data-ids]{cursor:pointer}ul.pl li[data-ids]:hover,ul.pl li.sel{background:var(--chip)}ul.pl .n{font-weight:650;font-variant-numeric:tabular-nums}ul.pl small{grid-column:2;color:var(--muted)}
+ol.st{margin:0;padding:0;list-style:none;counter-reset:s}ol.st li{counter-increment:s;padding:8px 6px 8px 34px;position:relative;border-bottom:1px solid var(--line);font-size:14px;border-radius:4px}
+ol.st li::before{content:counter(s);position:absolute;left:6px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:12px;display:grid;place-items:center;font-weight:650}
+ol.st li.step{cursor:pointer}ol.st li.step:hover,ol.st li.sel{background:var(--chip)}ol.st li.sel::before{background:var(--accent);color:var(--accent-ink)}ol.st small{display:block;color:var(--muted);white-space:pre-line}
+.caution{color:var(--warn);font-size:13px;margin-top:12px}
+@media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:auto 48vh 1fr;overflow:auto}body{overflow:auto}#left{border:0;max-height:170px}#right{border:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="app">
+  <aside id="left">
+    <h1>Pantry Studio</h1>
+    <p class="sub">Pick a design, or drop a <code>.pantry.json</code> file anywhere on the page.</p>
+    <ul id="list"></ul>
+    <div class="drop">Drop design files here<br><br><button id="open" type="button">Open a file…</button><input id="file" type="file" accept=".json,application/json" multiple hidden></div>
+  </aside>
+  <main id="stage">
+    <canvas id="c"></canvas>
+    <div id="hud"><div id="title"></div><div class="row"><button class="btn" id="reset" type="button">Reset</button><button class="btn" id="home" type="button">Front view</button></div></div>
+    <div id="hint">Drag to orbit · scroll to zoom · right-drag to pan · click a bin, tray or door to move it</div>
+    <div id="toast" role="status"></div>
+  </main>
+  <aside id="right">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="view" aria-selected="true">View</button>
+      <button role="tab" data-tab="parts" aria-selected="false">Parts</button>
+      <button role="tab" data-tab="build" aria-selected="false">Build it</button>
+    </div>
+    <section class="pane on" id="p-view"></section>
+    <section class="pane" id="p-parts"></section>
+    <section class="pane" id="p-build"></section>
+  </aside>
+</div>
+<div id="over">Drop to load the design</div>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

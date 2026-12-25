@@ -1,0 +1,110 @@
+[
+ {
+  "key": "open-shelves",
+  "file": "01-open-shelves.pantry.json",
+  "title": "1. Tidy open shelves",
+  "stats": {
+   "floor": "99%",
+   "fit": "38",
+   "grab": "34"
+  }
+ },
+ {
+  "key": "handled-bins",
+  "file": "02-handled-bins.pantry.json",
+  "title": "2. Handled bins",
+  "stats": {
+   "fit": "38"
+  }
+ },
+ {
+  "key": "pull-out-trays",
+  "file": "03-pull-out-trays.pantry.json",
+  "title": "3. Pull-out trays",
+  "stats": {
+   "floor": "82%",
+   "fit": "38",
+   "grab": "38"
+  }
+ },
+ {
+  "key": "stepped-risers",
+  "file": "04-stepped-risers.pantry.json",
+  "title": "4. Stepped risers",
+  "stats": {
+   "floor": "99%",
+   "fit": "38",
+   "grab": "24"
+  }
+ },
+ {
+  "key": "twin-turntables",
+  "file": "05-twin-turntables.pantry.json",
+  "title": "5. Twin turntables",
+  "stats": {
+   "floor": "64%",
+   "fit": "26",
+   "grab": "25"
+  }
+ },
+ {
+  "key": "rotating-boxes",
+  "file": "06-rotating-boxes.pantry.json",
+  "title": "6. Rotating boxes",
+  "stats": {
+   "floor": "56%",
+   "fit": "28",
+   "grab": "24"
+  }
+ },
+ {
+  "key": "flat-loop-carousel",
+  "file": "07-flat-loop-carousel.pantry.json",
+  "title": "7. Flat-loop carousel",
+  "stats": {
+   "floor": "38%",
+   "fit": "22",
+   "grab": "11"
+  }
+ },
+ {
+  "key": "tall-loop-carousel",
+  "file": "08-tall-loop-carousel.pantry.json",
+  "title": "8. Tall-loop carousel",
+  "stats": {
+   "floor": "51%",
+   "fit": "17",
+   "grab": "4"
+  }
+ },
+ {
+  "key": "door-racks",
+  "file": "09-door-racks.pantry.json",
+  "title": "9. Door racks",
+  "stats": {
+   "floor": "89%",
+   "fit": "38",
+   "grab": "35"
+  }
+ },
+ {
+  "key": "pull-out-towers",
+  "file": "10-pull-out-towers.pantry.json",
+  "title": "10. Pull-out towers",
+  "stats": {
+   "floor": "88%",
+   "fit": "36",
+   "grab": "36"
+  }
+ },
+ {
+  "key": "low-loop-carousel",
+  "file": "11-low-loop-carousel.pantry.json",
+  "title": "11. Low-loop carousel",
+  "stats": {
+   "floor": "45%",
+   "fit": "19",
+   "grab": "13"
+  }
+ }
+]
