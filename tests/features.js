@@ -31,7 +31,7 @@ const URL = process.argv[2] || 'http://localhost:8124/';
       ok(`${k}: playing a scene leaves the camera alone`, cam0 === await ev(() => pantryStudio.camera.position.toArray().join()));
       const out = await ev(() => { const c = pantryStudio.current, T = pantryStudio.THREE; const box = new T.Box3(); for (const q of c.parts.values()) if (!(q.def.joints || []).length && !q.shift.length()) box.expandByObject(q.node); box.expandByScalar(0.35); return [...c.parts.values()].filter(q => q.shift.length() > 0 && !box.containsPoint(new T.Box3().setFromObject(q.node).getCenter(new T.Vector3()))).map(q => q.def.id); });
       ok(`${k}: nothing that a scene shifts ends up far outside the cabinet`, out.length === 0, out.join());
-      if (i === 0) }
+      }
     await p.click('#reset'); await wait(300);
     const j = await joints(), rest = await ev(() => Object.fromEntries([...pantryStudio.current.joints.values()].map(j => [j.def.name, j.def.value])));
     const home = await ev(() => [...pantryStudio.current.items.values()].every(it => it.node.parent === it.home && it.node.position.distanceTo(new pantryStudio.THREE.Vector3(...it.def.at)) < 0.01 && it.node.visible === ((it.def.opacity ?? 1) > 0.01)) && [...pantryStudio.current.parts.values()].every(q => q.shift.length() === 0));
