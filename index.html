@@ -41,7 +41,14 @@ ol.st{margin:0;padding:0;list-style:none;counter-reset:s}ol.st li{counter-increm
 ol.st li::before{content:counter(s);position:absolute;left:6px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:12px;display:grid;place-items:center;font-weight:650}
 ol.st li.step{cursor:pointer}ol.st li.step:hover,ol.st li.sel{background:var(--chip)}ol.st li.sel::before{background:var(--accent);color:var(--accent-ink)}ol.st small{display:block;color:var(--muted);white-space:pre-line}
 .caution{color:var(--warn);font-size:13px;margin-top:12px}
-@media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:auto 48vh 1fr;overflow:auto}body{overflow:auto}#left{border:0;max-height:170px}#right{border:0}}
+@media (max-width:900px){
+  body{overflow:auto}#app{display:block;height:auto}
+  #left{border:0;border-bottom:1px solid var(--line)}h1{padding:10px 12px 2px}.sub{display:none}.drop{margin:8px 12px;padding:8px;display:flex;gap:8px;align-items:center;justify-content:center}.drop br{display:none}
+  #list{flex-direction:row;overflow-x:auto;padding:4px 8px 8px;gap:6px}#list li{flex:0 0 auto}#list button{background:var(--chip);white-space:nowrap}#list small{display:none}
+  #stage{height:58vh;min-height:320px}#right{border:0}
+  #hud{flex-direction:column;align-items:flex-start}#title{font-size:15px}.hint-mouse{display:none}
+}
+@media (min-width:901px){.hint-touch{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
@@ -52,11 +59,12 @@ ol.st li.step{cursor:pointer}ol.st li.step:hover,ol.st li.sel{background:var(--c
     <p class="sub">Pick a design, or drop a <code>.pantry.json</code> file anywhere on the page.</p>
     <ul id="list"></ul>
     <div class="drop">Drop design files here<br><br><button id="open" type="button">Open a file…</button><input id="file" type="file" accept=".json,application/json" multiple hidden></div>
+    <p class="sub" style="display:block"><a href="format.html" style="color:var(--accent)">How to write a design file</a></p>
   </aside>
   <main id="stage">
     <canvas id="c"></canvas>
-    <div id="hud"><div id="title"></div><div class="row"><button class="btn" id="reset" type="button">Reset</button><button class="btn" id="home" type="button">Front view</button></div></div>
-    <div id="hint">Drag to orbit · scroll to zoom · right-drag to pan · click a bin, tray or door to move it</div>
+    <div id="hud"><div id="title"></div><div class="row"><button class="btn" id="reset" type="button">Put everything back</button><button class="btn" id="home" type="button">Front view</button></div></div>
+    <div id="hint"><span class="hint-mouse">Drag to orbit · scroll to zoom · right-drag to pan · click a bin, tray or door to move it</span><span class="hint-touch">Drag to orbit · pinch to zoom · tap a bin, tray or door to move it</span></div>
     <div id="toast" role="status"></div>
   </main>
   <aside id="right">

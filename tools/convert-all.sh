@@ -1,10 +1,9 @@
 #!/bin/sh
 # Rebuild designs/*.pantry.json from 3D Builds project folders. $1 = folder that holds <slug>/project and built/<slug>.json
 W=$1; here=$(dirname "$0")
-conv(){ python3 "$here/convert.py" "$W/$1/project" "$W/built/$1.json" "$here/../designs/$2.pantry.json" "$@" | sed 's/^/  /'; }
 c(){ slug=$1; out=$2; shift 2; python3 "$here/convert.py" "$W/$slug/project" "$W/built/$slug.json" "$here/../designs/$out.pantry.json" "$@"; }
 c a4371a5d-1ae9-4021-8749-cc2f2d061268 01-open-shelves floor=99% fit=38 grab=34
-c 7cf1e7f0-b0b5-48c0-82bf-ac54a19617be 02-handled-bins fit=38
+c 7cf1e7f0-b0b5-48c0-82bf-ac54a19617be 02-handled-bins fit=38 'title=Handled bins'
 c 16688e80-a0d7-487f-8654-4551c5e16d1a 03-pull-out-trays floor=82% fit=38 grab=38
 c 11fd7934-3f9a-41da-bb99-cf4682b4636b 04-stepped-risers floor=99% fit=38 grab=24
 c 3df84c9d-821e-43a8-8bec-7f18187957cc 05-twin-turntables floor=64% fit=26 grab=25

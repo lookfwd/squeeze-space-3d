@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantry Studio design file format</title>
+<meta name="claude:search" content="Reference for the .pantry.json design file that Pantry Studio loads: every key with its units and axes, shapes, joints, items, scenes and build steps, a checklist and a worked example. Written so a person or an AI assistant can write a correct file.">
+<style>
+:root{--bg:#fbfaf8;--ink:#1d2320;--muted:#667069;--line:#d6d3cc;--accent:#0f6e5a;--code:#eef1ec;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#15191a;--ink:#e8ece9;--muted:#9aa5a0;--line:#353c3d;--accent:#5fd1b5;--code:#232a2b}}
+body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:820px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:28px;line-height:1.2}h2{font-size:21px;margin-top:40px;border-top:1px solid var(--line);padding-top:22px}a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:13px}
+.top{font-size:14px;color:var(--muted)}
+</style></head><body><main>
+<p class="top"><a href="./">&larr; Pantry Studio</a> &middot; the same text as <a href="FORMAT.md">FORMAT.md</a> &middot; <a href="examples/under-shelf-drawer.pantry.json">example file</a> &middot; <a href="library/items.json">grocery catalogue</a> &middot; <a href="designs/01-open-shelves.pantry.json">bare cabinet</a></p>
+<h1>The <code>.pantry.json</code> design file — format <code>pantry-design/1</code></h1>
+<p>This page is the complete reference for writing a design file that Pantry Studio loads. It is written so that
+another Claude session, or a person, can produce a correct file without seeing the app's code.</p>
+<p><strong>One JSON file is one design</strong>: a cabinet, the hardware added to it, the groceries in it, how things move,
+and how to build it. Drop the file on the app, or add it to <code>designs/</code> (see "Making a design built in").</p>
+<p>Check every file before you hand it over:</p>
+<pre><code class="language-bash">python3 tools/validate.py my-idea.pantry.json
+</code></pre>
+<h2>1. Rules that apply everywhere</h2>
+<ul>
+<li><strong>Numbers only.</strong> Lengths are millimetres, angles are degrees, times are seconds. Never write <code>"88 mm"</code>; write <code>88</code>.</li>
+<li><strong>Axes</strong> (the "cabinet axes"): <strong>x</strong> to the right as you face the cabinet, <strong>y</strong> from the front opening toward the back
+  (the opening is at y = 0; things in front of the cabinet have negative y), <strong>z</strong> up. The inside floor of the
+  cabinet is z = 0.</li>
+<li><strong>Colours</strong> are <code>"#rrggbb"</code>.</li>
+<li><strong><code>at</code></strong> is <code>[x, y, z]</code>. <strong><code>turn</code></strong> is <code>[rx, ry, rz]</code>: a turn about z, then about y, then about x, each about the
+  fixed axes of whatever the thing is placed in. Use one non-zero angle at a time where you can.</li>
+<li>Unknown keys are ignored. Keys marked <em>required</em> must be present.</li>
+<li>The file is plain JSON: no comments, no trailing commas.</li>
+</ul>
+<h2>2. Top level</h2>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>required</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td>yes</td>
+<td>exactly <code>"pantry-design/1"</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>shown over the view and in the list</td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>yes</td>
+<td>list; see section 3</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td></td>
+<td>one line under the title in the View tab</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td></td>
+<td>object of short strings shown as chips. <code>fit</code>, <code>grab</code> and <code>floor</code> get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written</td>
+</tr>
+<tr>
+<td><code>caution</code></td>
+<td></td>
+<td>a sentence shown in orange, for anything that could hurt someone</td>
+</tr>
+<tr>
+<td><code>meshes</code></td>
+<td></td>
+<td>object; see section 5</td>
+</tr>
+<tr>
+<td><code>joints</code></td>
+<td></td>
+<td>list; see section 6</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td></td>
+<td>list; see section 7</td>
+</tr>
+<tr>
+<td><code>scenes</code></td>
+<td></td>
+<td>list; see section 8</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td></td>
+<td>object; see section 9</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td></td>
+<td><code>{ "from": [right, up], "at": [x, y, z], "span": mm }</code>. <code>from</code> is how many degrees the camera stands to the right of straight-on and how many degrees above level. <code>at</code> is the point it looks at, in cabinet axes. About 0.8 × <code>span</code> fits in the height of the view. Default: <code>[14, 9]</code>, the upper middle of the parts, <code>1500</code></td>
+</tr>
+<tr>
+<td><code>room</code></td>
+<td></td>
+<td><code>{ "show": true, "wallColor": "#b7c0b4", "wallY": mm, "floorZ": mm }</code>. By default the wall stands just behind the part that reaches furthest back and the floor lies under the lowest part</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Parts</h2>
+<p>A part is anything that belongs to the cabinet or is added to it. Parts make the parts list; groceries do not.</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>required</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>unique among parts and items. Letters, digits, <code>_</code> and <code>.</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>the line in the parts list. Parts with the same <code>name</code>, <code>kind</code>, <code>buy</code>/<code>made</code> and <code>material</code> are counted together as "6 × …"</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td></td>
+<td><code>"buy"</code>, <code>"make"</code> (the default) or <code>"existing"</code> (already in the kitchen: listed under "Already there", never on the shopping list)</td>
+</tr>
+<tr>
+<td><code>buy</code></td>
+<td>for <code>buy</code></td>
+<td>what to ask for in a shop, with its size: <code>"Side-mount drawer runner, 300 mm"</code></td>
+</tr>
+<tr>
+<td><code>made</code></td>
+<td>for <code>make</code></td>
+<td>how it is made: <code>"saw, then drill"</code></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td></td>
+<td>a plain name. It picks the surface (see the table below) and shows in the parts list</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td></td>
+<td>colour of every shape that gives none; default grey</td>
+</tr>
+<tr>
+<td><code>grams</code></td>
+<td></td>
+<td>weight of one, for the parts list</td>
+</tr>
+<tr>
+<td><code>shapes</code></td>
+<td>one of</td>
+<td>list of shapes (section 4), in the part's own axes</td>
+</tr>
+<tr>
+<td><code>at</code>, <code>turn</code></td>
+<td></td>
+<td>where the part's own axes sit in the cabinet axes. Default: the same as the cabinet axes</td>
+</tr>
+<tr>
+<td><code>mesh</code>, <code>matrix</code></td>
+<td>one of</td>
+<td>instead of <code>shapes</code>: a key of <code>meshes</code>, and a 16-number column-major matrix (translation in elements 12 to 14) from the part's own axes to cabinet axes</td>
+</tr>
+<tr>
+<td><code>joints</code></td>
+<td></td>
+<td>names of the joints this part moves with, <strong>outermost first</strong> (section 6)</td>
+</tr>
+</tbody>
+</table>
+<p>How a <code>material</code> name is drawn (matched anywhere in the name, case ignored):</p>
+<table>
+<thead>
+<tr>
+<th>the name contains</th>
+<th>drawn as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>steel, alumin, metal, zinc, brass, iron, chrome</td>
+<td>metal</td>
+</tr>
+<tr>
+<td>glass, polycarbonate, acrylic, perspex</td>
+<td>clear</td>
+</tr>
+<tr>
+<td>polyprop, plastic, abs, nylon, pvc, pet, rubber, acetal</td>
+<td>smooth plastic</td>
+</tr>
+<tr>
+<td>mdf, paint, melamine, laminate</td>
+<td>painted board</td>
+</tr>
+<tr>
+<td>anything else (plywood, pine, card, …)</td>
+<td>wood-like matte</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Shapes</h2>
+<p>Parts and items are built from the same shapes. A shape is an object with <strong>exactly one</strong> of the keys below, plus
+optional <code>at</code>, <code>turn</code>, <code>color</code> and <code>finish</code>. <code>at</code> and <code>turn</code> place the shape in the axes of its part or item.</p>
+<table>
+<thead>
+<tr>
+<th>shape</th>
+<th>geometry before <code>at</code> and <code>turn</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"box": [x, y, z]</code></td>
+<td>centred on the origin. <code>"round": r</code> rounds every edge</td>
+</tr>
+<tr>
+<td><code>"cylinder": [d, h]</code></td>
+<td>diameter <code>d</code>, height <code>h</code>, axis along z, centred on the origin</td>
+</tr>
+<tr>
+<td><code>"ball": d</code> or <code>[x, y, z]</code></td>
+<td>centred on the origin</td>
+</tr>
+<tr>
+<td><code>"lathe": [[r, z], ...]</code></td>
+<td>the outline, as radius and height, spun about the z axis. Not centred: z is as written. Start at <code>[0, 0]</code> for a closed bottom. <code>"wall": t</code> makes an open vessel <code>t</code> thick: give the outside outline from the bottom centre up to the rim</td>
+</tr>
+<tr>
+<td><code>"prism": [[x, z], ...]</code></td>
+<td>the outline in the x–z plane, made <code>"width": w</code> thick along y, centred in y. <code>width</code> is required</td>
+</tr>
+<tr>
+<td><code>"tube": [[x, y, z], ...]</code></td>
+<td>a round bar through the points (smoothly, if more than two). <code>"d"</code> is required</td>
+</tr>
+</tbody>
+</table>
+<p><code>finish</code> is one of <code>matte</code> (default), <code>gloss</code>, <code>metal</code>, <code>glass</code>, <code>frosted</code>, <code>fabric</code>, <code>wood</code>, <code>glow</code>.</p>
+<p><strong>Text.</strong> A box may carry <code>"text": "Flour"</code> and <code>"ink": "#ffffff"</code>. The words are written on the box's <strong>+z face</strong>,
+reading along <strong>+x</strong>, with the tops of the letters toward <strong>+y</strong>. To put a label on the front of a pack, add a
+thin box turned to face the front:</p>
+<pre><code class="language-json">{ &quot;box&quot;: [100, 60, 0.8], &quot;at&quot;: [0, -35.5, 60], &quot;turn&quot;: [90, 0, 0], &quot;color&quot;: &quot;#ffffff&quot;, &quot;text&quot;: &quot;Flour&quot;, &quot;ink&quot;: &quot;#22313f&quot; }
+</code></pre>
+<p>Here the label is 100 wide and 60 tall, its face points to −y (the front), and it sits 0.5 mm in front of a pack
+that is 70 deep (<code>-(70 / 2 + 0.5)</code>). After <code>turn: [90, 0, 0]</code> the box's own y becomes "up" and its own z points to the front.</p>
+<h2>5. Meshes</h2>
+<p>For parts that are easier to export than to describe. <code>meshes</code> maps a key to:</p>
+<pre><code class="language-json">{ &quot;positions&quot;: [x0, y0, z0, x1, ...], &quot;normals&quot;: [...], &quot;indices&quot;: [a, b, c, ...] }
+</code></pre>
+<p>Triangles, in the part's own axes, counter-clockwise seen from outside. <code>normals</code> and <code>indices</code> are optional.
+Each of the three may instead be a base64 string of little-endian float32 (positions, normals) or uint32 (indices).</p>
+<h2>6. Joints</h2>
+<p>A joint is one way of moving. Each gets a slider, and clicking a part runs the joints it hangs on.</p>
+<pre><code class="language-json">{ &quot;name&quot;: &quot;bin_1_slide&quot;, &quot;type&quot;: &quot;slide&quot;, &quot;axis&quot;: [0, -1, 0], &quot;origin&quot;: [0, 4, 0], &quot;limits&quot;: [0, 250], &quot;value&quot;: 0 }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>required</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>unique</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td><code>"slide"</code> (mm along <code>axis</code>) or <code>"turn"</code> (degrees about <code>axis</code>, right-handed)</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>yes</td>
+<td>direction in <strong>cabinet axes</strong>, with every joint at its <code>value</code></td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>for <code>turn</code></td>
+<td>a point on the turning axis, in cabinet axes, with every joint at its <code>value</code></td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td></td>
+<td>the reading of the joint <strong>in the pose the file draws</strong>. Default 0</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td></td>
+<td><code>[low, high]</code>; <code>value</code> must lie inside. Leave out for a joint that turns freely</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The file draws one pose, and joints move things away from it.</strong> A part's <code>at</code> or <code>matrix</code> is where it is when
+every joint is at its <code>value</code>. Example: doors drawn open at 105° have <code>"value": 105, "limits": [0, 115]</code>; the slider
+then closes them by going to 0.</p>
+<p><strong>Which parts a joint moves</strong> is decided by each part's own <code>joints</code> list, not by the joint. A tray on a slide:
+<code>"joints": ["tray_slide"]</code>. A box that sits on a turntable that sits on a sliding carriage:
+<code>"joints": ["carriage_slide", "box_turn"]</code>, outermost first, and the carriage itself has <code>["carriage_slide"]</code>.
+Give the same list to every part that rides along (a handle screwed to the tray, the wheels under the carriage).
+Items stand <code>on</code> a part and ride with it automatically.</p>
+<p>Clicking a part with one or two joints sends them to the other end: a door drawn open swings to 0, a full-turn
+joint goes half a turn, anything else goes to the limit furthest from its <code>value</code>. Click again to undo.</p>
+<h2>7. Items (the groceries)</h2>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;flour&quot;, &quot;name&quot;: &quot;Flour&quot;, &quot;on&quot;: &quot;bin_3&quot;, &quot;at&quot;: [40, 120, 2.5], &quot;turn&quot;: [0, 0, 90], &quot;shapes&quot;: [ ... ] }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>required</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>unique among items and parts</td>
+</tr>
+<tr>
+<td><code>shapes</code></td>
+<td>yes</td>
+<td>as in section 4. Build the item standing on z = 0 with its front toward −y</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td></td>
+<td>where the item's origin goes</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td></td>
+<td>a part's <code>id</code>. Then <code>at</code> and <code>turn</code> are in <strong>that part's own axes</strong>, and the item rides with the part. Without <code>on</code> they are in cabinet axes</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td></td>
+<td><code>[0, 0, 90]</code> stands a pack a quarter turn round</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td>for your own reference</td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td></td>
+<td><code>0</code> for a stand-in that a scene fades in later</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The trap with <code>on</code>:</strong> a part's own axes are set by its <code>at</code> and <code>turn</code> (or its <code>matrix</code>), so an item's <code>at</code> is
+measured from the part's origin, not from the cabinet's. For a bin drawn with <code>"at": [192, 4, 328]</code> whose floor is
+2.5 mm thick, an item in its middle is <code>"on": "bin", "at": [0, 160, 2.5]</code>. If you are unsure where a part's origin
+is, leave <code>on</code> out, give <code>at</code> in cabinet axes, and accept that the item will not ride along.</p>
+<p><code>library/items.json</code> holds the 38 groceries from the photo, each with its size <code>[width, depth, height]</code> and ready-made
+<code>shapes</code> standing on z = 0 and facing the front. Copy the <code>shapes</code> and add <code>id</code>, <code>on</code>, <code>at</code> and <code>turn</code>.</p>
+<h2>8. Scenes</h2>
+<p>A scene is a button that plays a list of timed steps. Playing one first puts everything back.</p>
+<pre><code class="language-json">{ &quot;title&quot;: &quot;Fetch the baking powder&quot;, &quot;steps&quot;: [
+  { &quot;t&quot;: 0.6, &quot;for&quot;: 1.4, &quot;joint&quot;: &quot;bin_6_slide&quot;, &quot;to&quot;: 230 },
+  { &quot;t&quot;: 2.6, &quot;for&quot;: 1.6, &quot;item&quot;: &quot;bakpow&quot;, &quot;to&quot;: [138, -420, 498], &quot;lift&quot;: 60 },
+  { &quot;t&quot;: 4.8, &quot;for&quot;: 1.4, &quot;joint&quot;: &quot;bin_6_slide&quot;, &quot;to&quot;: 0 } ] }
+</code></pre>
+<p>Every step has <code>t</code> (when it starts) and <code>for</code> (how long it takes), and exactly one of:</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"joint": name, "to": value</code></td>
+<td>drives the joint to that reading</td>
+</tr>
+<tr>
+<td><code>"item": id, "to": [x, y, z]</code></td>
+<td>carries the item's origin to that point in <strong>cabinet axes</strong>, arcing <code>"lift"</code> mm higher on the way. After its last carry an item fades away: it has been taken out</td>
+</tr>
+<tr>
+<td><code>"part": id, "shift": [x, y, z]</code></td>
+<td>slides a part to that offset from where the file draws it (not added to earlier shifts). For motion no joint describes, such as trays going round a loop: give one step per leg of the path, each with the total offset reached</td>
+</tr>
+<tr>
+<td><code>"part": id, "opacity": 0..1</code></td>
+<td>fades a part or an item, for looking inside</td>
+</tr>
+</tbody>
+</table>
+<p>Scenes are drawn motion only. Nothing checks that a hand fits or that things do not pass through each other.</p>
+<h2>9. Build</h2>
+<pre><code class="language-json">&quot;build&quot;: {
+  &quot;about&quot;: &quot;Hang one drawer under the middle shelf&quot;,
+  &quot;tools&quot;: [&quot;Hand saw&quot;, &quot;Drill&quot;],
+  &quot;before&quot;: [ { &quot;title&quot;: &quot;Measure under the shelf&quot;, &quot;note&quot;: &quot;You need 70 mm clear.&quot; } ],
+  &quot;buy&quot;: [ { &quot;name&quot;: &quot;Birch plywood, 6 mm&quot;, &quot;size&quot;: &quot;610 x 610 mm&quot;, &quot;count&quot;: 1, &quot;pieces&quot;: [&quot;Shallow drawer&quot;], &quot;note&quot;: &quot;&quot; } ],
+  &quot;steps&quot;: [ { &quot;title&quot;: &quot;Screw the runners under the shelf&quot;, &quot;note&quot;: &quot;Parallel, 400 mm apart.&quot;, &quot;adds&quot;: [&quot;runner_l&quot;, &quot;runner_r&quot;] } ]
+}
+</code></pre>
+<ul>
+<li><strong><code>buy</code></strong> is for what is not a part: sheet stock that parts are cut from (<code>pieces</code> names them), screws, glue.
+  Bought parts are already listed from <code>parts</code>, so do not repeat them here.</li>
+<li><strong><code>steps[].adds</code></strong> lists the part ids that appear at that step. Clicking a step shows every part added up to and
+  including it. The first step should add what is <code>existing</code>. The last step always shows everything, with the groceries.</li>
+<li>A new line inside a <code>note</code> is written <code>\n</code>.</li>
+</ul>
+<h2>10. The cabinet these designs share</h2>
+<p>Inside: <strong>580 wide × 330 deep × 790 high</strong>, so x runs −290 to 290, y from 0 to 330, z from 0 to 790. Panels are
+18 thick. Two shelves, 18 thick, with their top faces at z = 328 and z = 511, which leaves three bays that are
+310, 165 and 279 high. Two doors, each 306 × 826 × 18, hinged on x = ±308 and drawn open at ±105°.</p>
+<p><code>designs/01-open-shelves.pantry.json</code> is exactly this cabinet with nothing added: parts <code>cabinet</code>, <code>shelf_low</code>,
+<code>shelf_high</code>, <code>door_left</code>, <code>door_right</code> (all <code>existing</code>, as meshes), joints <code>door_left_swing</code> and
+<code>door_right_swing</code>, and all 38 groceries standing on the shelves. <strong>To add an idea, copy that file</strong>, keep its
+<code>meshes</code>, those five parts and the two joints, then add your parts and rearrange the items. For a design that
+removes the shelves, leave <code>shelf_low</code> and <code>shelf_high</code> out of <code>parts</code>.</p>
+<h2>11. A complete small file</h2>
+<p><code>examples/under-shelf-drawer.pantry.json</code> is written by hand with shapes only: a cabinet from seven boxes, two
+bought runners, one made drawer on a slide joint, two items riding in the drawer and one on the cabinet floor,
+a scene and a build plan. Read it next to this page.</p>
+<h2>12. Checklist before you hand a file over</h2>
+<ol>
+<li><code>python3 tools/validate.py FILE</code> prints <code>ok</code>.</li>
+<li>No number carries a unit, and every <code>at</code>, <code>turn</code>, <code>axis</code>, <code>origin</code> and <code>shift</code> has three numbers.</li>
+<li>Every part has <code>id</code>, <code>name</code> and <code>kind</code>; every <code>buy</code> part has a <code>buy</code> line with a size someone can shop for.</li>
+<li>Each moving part lists its joints outermost first, and so does everything fixed to it.</li>
+<li>Each joint's <code>value</code> is the pose the file draws, and lies inside its <code>limits</code>.</li>
+<li>Items that should ride along have <code>on</code>, with <code>at</code> measured in that part's own axes.</li>
+<li>Nothing pokes through a wall: x within ±290, y within 0 to 330, z within 0 to 790, less the item's own size,
+   and under the shelf above it.</li>
+<li>Tall items stand behind short ones only if that is the point of the design.</li>
+<li>Every scene step names a joint, item or part that exists, and joint targets lie inside the limits.</li>
+<li>Every part is added by some build step.</li>
+<li>Load it in the app and look: front view, each scene, each build step.</li>
+</ol>
+<h2>13. Making a design built in</h2>
+<p>Put the file in <code>designs/</code> and add an entry to <code>designs/index.json</code>:</p>
+<pre><code class="language-json">{ &quot;key&quot;: &quot;under-shelf-drawer&quot;, &quot;file&quot;: &quot;12-under-shelf-drawer.pantry.json&quot;, &quot;title&quot;: &quot;12. Under-shelf drawer&quot;, &quot;stats&quot;: { &quot;fit&quot;: &quot;38&quot;, &quot;grab&quot;: &quot;36&quot;, &quot;floor&quot;: &quot;104%&quot; } }
+</code></pre>
+<p><code>key</code> becomes the address of the design (<code>…/#under-shelf-drawer</code>); use lower-case letters, digits and hyphens.</p>
+</main></body></html>

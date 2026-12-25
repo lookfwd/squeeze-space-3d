@@ -36,7 +36,8 @@ def main():
     stats = dict(a.split('=', 1) for a in sys.argv[4:])
     B = json.load(open(builtf)); PF = part_files(proj)
     dj = json.load(open(os.path.join(proj, 'design.json')))
-    out = {"format": "pantry-design/1", "title": dj.get('title', ''), "units": "mm", "up": "z"}
+    title = stats.pop('title', None) or re.sub(r'^Pantry organizer:\s*', '', dj.get('title', ''))
+    out = {"format": "pantry-design/1", "title": title[:1].upper() + title[1:], "units": "mm", "up": "z"}
     if stats: out["stats"] = stats
     # meshes, renamed m0, m1...
     mid = {k: 'm%d' % i for i, k in enumerate(B['shapes'])}
@@ -92,6 +93,7 @@ def main():
             it = {"id": k, "name": names.get(re.sub(r'(_\d+)$', '', k), k), "at": vec(p.get('at', [0, 0, 0]))}
             if p.get('on'): it["on"] = p['on']
             if p.get('turn'): it["turn"] = vec(p['turn'])
+            if p.get('opacity') is not None: it["opacity"] = p['opacity']  # a stand-in that a scene fades in later
             sh = []
             for s in p['shapes']:
                 o = {}
@@ -123,6 +125,13 @@ def main():
                 steps.append(o)
             if steps: scenes.append({"title": s.get('title', 'Scene'), "steps": steps})
         out["scenes"] = scenes
+        # a scene may drive a stand-in joint past the travel its part file gave it: widen the travel to match
+        byname = {j['name']: j for j in out['joints']}
+        for sc in scenes:
+            for st in sc['steps']:
+                j = byname.get(st.get('joint'))
+                if j and j.get('limits') and None not in j['limits']:
+                    j['limits'] = [min(j['limits'][0], st['to']), max(j['limits'][1], st['to'])]
     # build plan
     bf = os.path.join(proj, 'build_it.tab.txt')
     if os.path.exists(bf):

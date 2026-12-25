@@ -3,10 +3,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildShapes, decodeMesh, materialFor } from './shapes.js';
 
 const $ = id => document.getElementById(id);
@@ -33,21 +29,11 @@ scene.add(sun, sun.target);
 const fill = new THREE.PointLight('#fff8ee', 0.5, 0, 2); scene.add(fill);
 scene.add(new THREE.HemisphereLight('#ffffff', '#b9b2a4', 0.2));
 
-let composer = null, gtao = null, useAO = true;
-try {
-  const rt = new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType });
-  composer = new EffectComposer(renderer, rt);
-  composer.addPass(new RenderPass(scene, camera));
-  gtao = new GTAOPass(scene, camera, 4, 4); gtao.output = GTAOPass.OUTPUT.Default;
-  gtao.updateGtaoMaterial({ radius: 0.09, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
-  composer.addPass(gtao); composer.addPass(new OutputPass());
-} catch (e) { console.warn('Soft contact shading is off:', e); composer = null; }
-
 let dirty = true; const invalidate = () => { dirty = true; };
 controls.addEventListener('change', invalidate);
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-  renderer.setSize(w, h, false); composer?.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); invalidate();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); invalidate();
 }
 new ResizeObserver(resize).observe(canvas);
 
@@ -65,6 +51,8 @@ const TILE = tileTexture();
 
 // ---------- the loaded design ----------
 const designs = [];           // {key, title, stats, url?, data?}
+const opts = { items: true, room: true };   // what the Show boxes say; kept from one design to the next
+let active = null;             // the list entry on show
 let cur = null;               // the design on show: {data, parts:Map, items:Map, joints:Map, ...}
 const anims = new Set();      // running animations: fn(dtSeconds) -> true when done
 
@@ -94,6 +82,7 @@ function clearDesign() {
 
 function show(data) {
   clearDesign();
+  data = structuredClone(data);   // the file as loaded is never changed
   const group = new THREE.Group(); world.add(group);
   cur = { data, group, parts: new Map(), items: new Map(), joints: new Map(), step: null, picked: null };
   const geos = new Map();
@@ -124,11 +113,12 @@ function show(data) {
     const node = buildShapes(def.shapes); node.userData.item = def.id;
     node.position.set(...(def.at || [0, 0, 0]));
     if (def.turn) node.rotation.set(def.turn[0] * DEG, def.turn[1] * DEG, def.turn[2] * DEG);
-    (cur.parts.get(def.on)?.node || group).add(node);
-    cur.items.set(def.id, { def, node });
+    const home = cur.parts.get(def.on)?.node || group; home.add(node);
+    cur.items.set(def.id, { def, node, home, opacity: def.opacity ?? 1 });
+    if (def.opacity != null && def.opacity < 1) fade(node, def.opacity);
   }
   pose(); group.updateMatrixWorld(true);
-  buildRoom(); frameCamera();
+  buildRoom(); room.visible = opts.room; setVisible(); frameCamera();
   $('title').textContent = data.title || 'Untitled design';
   renderPanels();
 }
@@ -169,6 +159,7 @@ function frameCamera() {
   const target = new THREE.Vector3(...at).applyMatrix4(world.matrixWorld);
   const dist = (span / 1000) / (2 * Math.tan(camera.fov * DEG / 2)) * 0.8;
   const az = from[0] * DEG, elv = from[1] * DEG;
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true;   // drop any glide left over from the last drag or scroll
   camera.position.set(target.x + dist * Math.sin(az) * Math.cos(elv), target.y + dist * Math.sin(elv), target.z + dist * Math.cos(az) * Math.cos(elv));
   controls.target.copy(target); controls.update(); invalidate();
 }
@@ -184,9 +175,10 @@ function driveJoint(name, to, seconds = 0.7) {
 }
 
 function playScene(sc) {
-  resetPose(false);
+  resetPose();
   const steps = sc.steps.map(s => ({ ...s, started: false })); let now = 0;
-  const end = Math.max(...steps.map(s => s.t + s.for));
+  let end = Math.max(...steps.map(s => s.t + s.for));
+  for (const s of steps) if (s.item) s.takes = !steps.some(x => x.item === s.item && x.t > s.t);   // the last carry of each item
   const design = cur;
   anims.add(dt => {
     if (cur !== design) return true;
@@ -202,12 +194,16 @@ function playScene(sc) {
         const it = cur.items.get(s.item); if (!it) continue;
         if (!s.started) { cur.group.attach(it.node); s.from = it.node.position.clone(); s.started = true; } if (s.done) continue;
         it.node.position.lerpVectors(s.from, new THREE.Vector3(...s.to), u); it.node.position.z += (s.lift || 0) * Math.sin(Math.PI * u);
+        // nothing holds it up out there, so once it is out of the cabinet it fades: it has been taken away
+        if (s.takes && u >= 1 && !s.done) steps.push({ t: now + 0.5, for: 0.5, part: s.item, opacity: 0, started: false }), end = Math.max(end, now + 1.1);
       } else if (s.part) {
-        const ps = [...cur.parts.values()].filter(p => p.def.id === s.part || p.def.id.startsWith(s.part + '.'));
+        const it = cur.items.get(s.part);
+        if (it && s.opacity != null) { fade(it.node, it.opacity + (s.opacity - it.opacity) * u); if (u >= 1) it.opacity = s.opacity; }
+        const ps = it ? [] : [...cur.parts.values()].filter(p => p.def.id === s.part || p.def.id.startsWith(s.part + '.'));
         if (!s.started) { s.from = ps.map(p => p.shift.clone()); s.started = true; } if (s.done) continue;
         ps.forEach((p, i) => {
-          if (s.shift) p.shift.copy(s.from[i]).addScaledVector(new THREE.Vector3(...s.shift), u);
-          if (s.opacity != null) p.node.traverse(o => { if (o.isMesh && !o.userData.label) { if (!o.userData.own) { o.material = o.material.clone(); o.userData.own = true; } o.material.transparent = true; o.material.opacity = 1 + (s.opacity - 1) * u; o.material.depthWrite = false; o.castShadow = false; } });
+          if (s.shift) p.shift.lerpVectors(s.from[i], new THREE.Vector3(...s.shift), u);
+          if (s.opacity != null) fade(p.node, 1 + (s.opacity - 1) * u);
         });
       }
       if (u >= 1) s.done = true;
@@ -217,11 +213,31 @@ function playScene(sc) {
   });
 }
 
-function resetPose(andCamera = true) {
+// A mesh gets its own copy of its material before a fade or a highlight, and gives it back on reset.
+function own(mesh) {
+  if (!mesh.userData.base) { mesh.userData.base = mesh.material; mesh.userData.cast = mesh.castShadow; mesh.material = mesh.material.clone(); }
+  return mesh.material;
+}
+function disown(node) {
+  node.traverse(o => { if (o.isMesh && o.userData.base) { o.material.dispose(); o.material = o.userData.base; o.castShadow = o.userData.cast; o.userData.base = null; o.userData.alpha = null; } });
+}
+// Set how see-through everything under a node is. 1 is solid, 0 is gone.
+function fade(node, opacity) {
+  node.visible = opacity > 0.01 && (node.userData.item ? opts.items : true);
+  node.traverse(o => { if (o.isMesh) { const m = own(o); if (o.userData.alpha == null) o.userData.alpha = o.userData.base.opacity; m.transparent = true; m.opacity = o.userData.alpha * opacity; m.depthWrite = opacity > 0.99 && !o.userData.base.transparent; o.castShadow = opacity > 0.5 && o.userData.cast; } });
+}
+function resetPose() {
   if (!cur) return;
   anims.clear();
-  const data = cur.data; show(data);            // rebuilding is the simplest way to put every item and part back
-  if (!andCamera) return; frameCamera();
+  for (const j of cur.joints.values()) j.value = j.def.value;
+  for (const p of cur.parts.values()) { p.shift.set(0, 0, 0); disown(p.node); }
+  for (const it of cur.items.values()) {
+    const d = it.def, t = d.turn || [0, 0, 0];
+    it.home.add(it.node); it.node.position.set(...(d.at || [0, 0, 0])); it.node.rotation.set(t[0] * DEG, t[1] * DEG, t[2] * DEG);
+    disown(it.node); it.opacity = d.opacity ?? 1; if (it.opacity < 1) fade(it.node, it.opacity);
+  }
+  cur.picked = null; document.querySelectorAll('#p-parts li.sel').forEach(x => x.classList.remove('sel'));
+  setVisible(); pose(); syncSliders();
 }
 
 // click a moving part (or something standing on it) to send its joint to the other end of its travel
@@ -233,11 +249,16 @@ canvas.addEventListener('pointerup', e => {
   ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
   const hit = ray.intersectObject(cur.group, true).find(h => h.object.visible);
   let o = hit?.object; while (o && !o.userData.part) o = o.parent;
-  const p = o && cur.parts.get(o.userData.part); const name = p?.def.joints?.at(-1); if (!name) return;
-  const j = cur.joints.get(name), [lo, hi] = j.def.limits, home = j.def.type === 'turn' && Math.abs(j.def.value) > 1 ? 0 : j.def.value;
-  const far = Math.abs(hi - home) >= Math.abs(lo - home) ? hi : lo;
-  const open = j.def.type === 'turn' && hi - lo >= 180 ? home + 180 * Math.sign(far - home || 1) : far;
-  driveJoint(name, Math.abs(j.value - home) < 1e-3 ? (Math.abs(j.def.value - home) > 1 ? j.def.value : open) : home);
+  const p = o && cur.parts.get(o.userData.part); const chain = p?.def.joints || []; if (!chain.length || chain.length > 2) return;
+  // Where a joint goes when clicked at rest: a door swings shut, a full-turn joint goes half way round, anything else to the far end of its travel.
+  const other = j => { const d = j.def, [lo, hi] = d.limits;
+    if (d.type === 'turn' && Math.abs(d.value) > 1 && lo <= 0 && hi >= 0) return 0;
+    if (d.type === 'turn' && hi - lo >= 360) return d.value + 180;
+    return Math.abs(hi - d.value) >= Math.abs(lo - d.value) ? hi : lo; };
+  const js = chain.map(n => cur.joints.get(n)), atRest = js.every(j => Math.abs(j.value - j.def.value) < 1e-3);
+  // a part on two joints (slide, then turn) does them in order, and undoes them in reverse
+  const seq = atRest ? js.map(j => [j, other(j)]) : js.slice().reverse().filter(j => Math.abs(j.value - j.def.value) > 1e-3).map(j => [j, j.def.value]);
+  seq.forEach(([j, to], i) => setTimeout(() => { if (cur?.joints.get(j.def.name) === j) driveJoint(j.def.name, to); }, i * 750));
 });
 
 // ---------- panels ----------
@@ -254,9 +275,8 @@ function setVisible() {
   const upto = cur.step; let shown = null;
   if (upto != null) { shown = new Set(); cur.data.build.steps.slice(0, upto + 1).forEach(s => s.adds?.forEach(id => shown.add(id))); }
   const last = upto == null || upto === cur.data.build.steps.length - 1;
-  for (const p of cur.parts.values()) p.node.visible = !shown || shown.has(p.def.id) || (last && shown.size === 0);
-  const g = $('ck-items')?.checked ?? true;
-  for (const it of cur.items.values()) it.node.visible = g && last;
+  for (const p of cur.parts.values()) p.node.visible = !shown || last || shown.has(p.def.id);
+  for (const it of cur.items.values()) it.node.visible = opts.items && last && it.opacity > 0.01;
   invalidate();
 }
 
@@ -264,7 +284,7 @@ function highlight(ids) {
   cur.picked = ids && ids.join() === cur.picked?.join() ? null : ids;
   for (const p of cur.parts.values()) {
     const on = cur.picked?.includes(p.def.id);
-    p.node.traverse(o => { if (o.isMesh && o.material.emissive && !o.userData.label) { if (!o.userData.own) { o.material = o.material.clone(); o.userData.own = true; } o.material.emissive.set(on ? '#0f8f73' : '#000000'); o.material.emissiveIntensity = on ? 0.55 : 1; } });
+    p.node.traverse(o => { if (o.isMesh && o.material.emissive && !o.userData.label && (on || o.userData.base)) { const m = own(o); m.emissive.set(on ? '#0f8f73' : '#000000'); m.emissiveIntensity = on ? 0.55 : 1; } });
   }
   invalidate();
 }
@@ -281,8 +301,7 @@ function renderPanels() {
   if (d.scenes?.length) v.append(el('h2', { textContent: 'Scenes' }), el('div', { className: 'row' }, ...d.scenes.map(sc => el('button', { className: 'btn primary', type: 'button', textContent: '▶ ' + sc.title, onclick: () => playScene(sc) }))));
   v.append(el('h2', { textContent: 'Show' }));
   const ck = (id, text, checked, fn) => el('label', { className: 'ck' }, el('input', { type: 'checkbox', id, checked, onchange: e => fn(e.target.checked) }), text);
-  v.append(ck('ck-items', 'Groceries', true, setVisible), ck('ck-room', 'Kitchen wall and floor', true, on => { room.visible = on; invalidate(); }),
-    ck('ck-ao', 'Soft contact shading', useAO && !!composer, on => { useAO = on; invalidate(); }));
+  v.append(ck('ck-items', 'Groceries', opts.items, on => { opts.items = on; setVisible(); }), ck('ck-room', 'Kitchen wall and floor', opts.room, on => { opts.room = room.visible = on; invalidate(); }));
   if (d.joints?.length) {
     v.append(el('h2', { textContent: 'Moving parts' }));
     for (const { def: j } of cur.joints.values()) {
@@ -334,13 +353,16 @@ function renderPanels() {
 // ---------- library, loading and drag-and-drop ----------
 function toast(msg, ms = 3500) { const t = $('toast'); t.textContent = msg; t.style.display = msg ? 'block' : 'none'; clearTimeout(toast.t); if (msg && ms) toast.t = setTimeout(() => t.style.display = 'none', ms); }
 function renderList(active) {
+  requestAnimationFrame(() => document.querySelector('#list button[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
   $('list').replaceChildren(...designs.map(d => el('li', {}, el('button', { type: 'button', ariaCurrent: String(d === active), onclick: () => select(d) }, d.title,
     el('small', { textContent: d.stats ? [d.stats.fit && d.stats.fit + ' items fit', d.stats.grab && d.stats.grab + ' grab-ready', d.stats.floor && d.stats.floor + ' floor'].filter(Boolean).join(' · ') : (d.note || '') })))));
 }
 async function select(d) {
-  renderList(d);
+  active = d; renderList(d);
+  if (d.url && location.hash.slice(1) !== d.key) { try { history.replaceState(null, '', '#' + d.key); } catch { location.hash = d.key; } }
   try {
     if (!d.data) { toast('Loading…', 0); d.data = await (await fetch(d.url)).json(); }
+    if (active !== d) return;
     toast(''); show(d.data);
   } catch (e) { console.error(e); toast('Could not load “' + d.title + '”: ' + e.message, 6000); }
 }
@@ -352,19 +374,21 @@ function check(data) {
 async function addFiles(files) {
   let last = null;
   for (const f of files) {
-    try { const data = JSON.parse(await f.text()); check(data); last = { key: f.name, title: data.title || f.name, stats: data.stats, note: 'from ' + f.name, data }; designs.unshift(last); }
+    try { const data = JSON.parse(await f.text()); check(data); last = { key: f.name, title: data.title || f.name, stats: data.stats, note: 'from ' + f.name, data };
+      const old = designs.findIndex(d => d.key === f.name && !d.url); if (old >= 0) designs.splice(old, 1); designs.unshift(last); }
     catch (e) { toast(f.name + ' is not a design file: ' + e.message, 6000); }
   }
   if (last) select(last);
 }
 let depth = 0;
-addEventListener('dragenter', e => { e.preventDefault(); depth++; $('over').style.display = 'flex'; });
+const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); depth++; $('over').style.display = 'flex'; });
 addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; $('over').style.display = 'none'; } });
-addEventListener('dragover', e => e.preventDefault());
+addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
 addEventListener('drop', e => { e.preventDefault(); depth = 0; $('over').style.display = 'none'; if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
 $('open').onclick = () => $('file').click();
 $('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
-$('reset').onclick = () => resetPose(true);
+$('reset').onclick = () => resetPose();
 $('home').onclick = () => cur && frameCamera();
 for (const t of document.querySelectorAll('.tabs button')) t.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
@@ -374,12 +398,12 @@ for (const t of document.querySelectorAll('.tabs button')) t.onclick = () => {
 // ---------- frame loop ----------
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const dt = Math.min(clock.getDelta(), 0.1);
   for (const a of [...anims]) if (a(dt)) anims.delete(a);
   controls.update();
   if (!dirty && !anims.size) return;
   dirty = false;
-  if (composer && useAO) composer.render(); else renderer.render(scene, camera);
+  renderer.render(scene, camera);
 });
 
 resize();
@@ -390,5 +414,6 @@ try {
   const want = decodeURIComponent(location.hash.slice(1));
   select(designs.find(d => d.key === want) || designs[0]);
 } catch (e) { renderList(null); toast('No built-in designs found. Drop a .pantry.json file to begin.', 0); }
-addEventListener('hashchange', () => { const d = designs.find(d => d.key === decodeURIComponent(location.hash.slice(1))); if (d) select(d); });
-window.pantryStudio = { get current() { return cur; }, designs, show, addFiles };
+addEventListener('hashchange', () => { const d = designs.find(d => d.key === decodeURIComponent(location.hash.slice(1))); if (d && d !== active) select(d); });
+// for tests and for poking around in the console
+window.pantryStudio = { get current() { return cur; }, get animating() { return anims.size; }, designs, show, addFiles, THREE, camera, controls, room };
