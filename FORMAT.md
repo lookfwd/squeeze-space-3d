@@ -58,7 +58,7 @@ Each shape may carry `at`, `turn`, `color` and `finish` (`matte`, `gloss`, `meta
 ```
 
 `type` is `slide` (mm along `axis`) or `turn` (degrees about `axis` through `origin`). `value` is where the joint
-stands in the file as drawn. A part moves with every joint named in its own `joints` list. Each joint gets a slider,
+stands in the file as drawn. Leave `limits` out for a joint that turns freely. A part moves with every joint named in its own `joints` list. Each joint gets a slider,
 and clicking a part sends its last joint to the other end of its travel.
 
 ## items

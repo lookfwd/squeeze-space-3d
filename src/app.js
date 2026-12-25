@@ -114,7 +114,12 @@ function show(data) {
     group.add(node);
     cur.parts.set(def.id, { def, node, base, shift: new THREE.Vector3() });
   }
-  for (const def of data.joints || []) cur.joints.set(def.name, { def, value: def.value });
+  for (const def of data.joints || []) {
+    def.value ??= 0;
+    // a joint that turns freely has no limits in the file: give its slider one turn either way
+    if (!Array.isArray(def.limits) || def.limits.some(v => v == null)) def.limits = def.type === 'turn' ? [def.value - 360, def.value + 360] : [def.value - 300, def.value + 300];
+    cur.joints.set(def.name, { def, value: def.value });
+  }
   for (const def of data.items || []) {
     const node = buildShapes(def.shapes); node.userData.item = def.id;
     node.position.set(...(def.at || [0, 0, 0]));
@@ -280,7 +285,7 @@ function renderPanels() {
     ck('ck-ao', 'Soft contact shading', useAO && !!composer, on => { useAO = on; invalidate(); }));
   if (d.joints?.length) {
     v.append(el('h2', { textContent: 'Moving parts' }));
-    for (const j of d.joints) {
+    for (const { def: j } of cur.joints.values()) {
       const inp = el('input', { type: 'range', min: j.limits[0], max: j.limits[1], step: 'any', value: j.value });
       inp.dataset.joint = j.name;
       inp.oninput = () => { for (const a of anims) if (a.joint === j.name) anims.delete(a); cur.joints.get(j.name).value = +inp.value; pose(); syncSliders(); };
