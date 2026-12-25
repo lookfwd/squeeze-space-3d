@@ -32,7 +32,7 @@ python3 tools/validate.py my-idea.pantry.json
 | `title` | yes | shown over the view and in the list |
 | `parts` | yes | list; see section 3 |
 | `about` | | one line under the title in the View tab |
-| `stats` | | object of short strings shown as chips. `fit`, `grab` and `floor` get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written |
+| `stats` | | object of short strings shown as chips, written by you, not computed: `fit` is how many of the groceries the design holds, `grab` how many can be taken without moving another item first, `floor` the share of shelf floor covered. `fit`, `grab` and `floor` get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written |
 | `caution` | | a sentence shown in orange, for anything that could hurt someone |
 | `meshes` | | object; see section 5 |
 | `joints` | | list; see section 6 |
@@ -55,7 +55,7 @@ A part is anything that belongs to the cabinet or is added to it. Parts make the
 | `made` | for `make` | how it is made: `"saw, then drill"` |
 | `material` | | a plain name. It picks the surface (see the table below) and shows in the parts list |
 | `color` | | colour of every shape that gives none; default grey |
-| `grams` | | weight of one, for the parts list |
+| `grams` | | weight of one whole part, for the parts list |
 | `shapes` | one of | list of shapes (section 4), in the part's own axes |
 | `at`, `turn` | | where the part's own axes sit in the cabinet axes. Default: the same as the cabinet axes |
 | `mesh`, `matrix` | one of | instead of `shapes`: a key of `meshes`, and a 16-number column-major matrix (translation in elements 12 to 14) from the part's own axes to cabinet axes |
@@ -83,7 +83,7 @@ optional `at`, `turn`, `color` and `finish`. `at` and `turn` place the shape in 
 | `"ball": d` or `[x, y, z]` | centred on the origin |
 | `"lathe": [[r, z], ...]` | the outline, as radius and height, spun about the z axis. Not centred: z is as written. Start at `[0, 0]` for a closed bottom. `"wall": t` makes an open vessel `t` thick: give the outside outline from the bottom centre up to the rim |
 | `"prism": [[x, z], ...]` | the outline in the x–z plane, made `"width": w` thick along y, centred in y. `width` is required |
-| `"tube": [[x, y, z], ...]` | a round bar through the points (smoothly, if more than two). `"d"` is required |
+| `"tube": [[x, y, z], ...]` | a round bar through the points (smoothly, if more than two; for sharp corners use one two-point tube per straight run). `"d"` is required |
 
 `finish` is one of `matte` (default), `gloss`, `metal`, `glass`, `frosted`, `fabric`, `wood`, `glow`.
 
@@ -114,7 +114,7 @@ Each of the three may instead be a base64 string of little-endian float32 (posit
 A joint is one way of moving. Each gets a slider, and clicking a part runs the joints it hangs on.
 
 ```json
-{ "name": "bin_1_slide", "type": "slide", "axis": [0, -1, 0], "origin": [0, 4, 0], "limits": [0, 250], "value": 0 }
+{ "name": "bin_1_slide", "type": "slide", "axis": [0, -1, 0], "limits": [0, 250], "value": 0 }
 ```
 
 | key | required | meaning |
@@ -122,9 +122,9 @@ A joint is one way of moving. Each gets a slider, and clicking a part runs the j
 | `name` | yes | unique |
 | `type` | yes | `"slide"` (mm along `axis`) or `"turn"` (degrees about `axis`, right-handed) |
 | `axis` | yes | direction in **cabinet axes**, with every joint at its `value` |
-| `origin` | for `turn` | a point on the turning axis, in cabinet axes, with every joint at its `value` |
+| `origin` | for `turn` | a point on the turning axis, in cabinet axes, with every joint at its `value`. A slide ignores it |
 | `value` | | the reading of the joint **in the pose the file draws**. Default 0 |
-| `limits` | | `[low, high]`; `value` must lie inside. Leave out for a joint that turns freely |
+| `limits` | | `[low, high]`; `value` must lie inside. Leave out for a joint that turns freely, such as a turntable: `{ "name": "turntable_spin", "type": "turn", "axis": [0, 0, 1], "origin": [-135, 165, 328] }`. Its slider then runs one full turn each way |
 
 **The file draws one pose, and joints move things away from it.** A part's `at` or `matrix` is where it is when
 every joint is at its `value`. Example: doors drawn open at 105° have `"value": 105, "limits": [0, 115]`; the slider
@@ -135,6 +135,8 @@ then closes them by going to 0.
 `"joints": ["carriage_slide", "box_turn"]`, outermost first, and the carriage itself has `["carriage_slide"]`.
 Give the same list to every part that rides along (a handle screwed to the tray, the wheels under the carriage).
 Items stand `on` a part and ride with it automatically.
+
+Other keys you may see on joints in the built-in files (`moves`) are leftovers and do nothing.
 
 Clicking a part with one or two joints sends them to the other end: a door drawn open swings to 0, a full-turn
 joint goes half a turn, anything else goes to the limit furthest from its `value`. Click again to undo.
@@ -160,8 +162,10 @@ measured from the part's origin, not from the cabinet's. For a bin drawn with `"
 2.5 mm thick, an item in its middle is `"on": "bin", "at": [0, 160, 2.5]`. If you are unsure where a part's origin
 is, leave `on` out, give `at` in cabinet axes, and accept that the item will not ride along.
 
+An item's `turn` on a turned part is applied in the part's own axes, like `at`.
+
 `library/items.json` holds the 38 groceries from the photo, each with its size `[width, depth, height]` and ready-made
-`shapes` standing on z = 0 and facing the front. Copy the `shapes` and add `id`, `on`, `at` and `turn`.
+`shapes` standing on z = 0 and facing the front, with the origin at the centre of the footprint. Copy the `shapes` and add `id`, `on`, `at` and `turn`. You may reuse the catalogue `id`.
 
 ## 8. Scenes
 
@@ -179,7 +183,7 @@ Every step has `t` (when it starts) and `for` (how long it takes), and exactly o
 | step | meaning |
 |---|---|
 | `"joint": name, "to": value` | drives the joint to that reading |
-| `"item": id, "to": [x, y, z]` | carries the item's origin to that point in **cabinet axes**, arcing `"lift"` mm higher on the way. After its last carry an item fades away: it has been taken out |
+| `"item": id, "to": [x, y, z]` | carries the item's origin, from wherever it is when the step starts (so pull the bin out first), to that point in **cabinet axes**, arcing `"lift"` mm higher on the way. From then on it no longer rides with the part it stood on. After its last carry an item fades away: it has been taken out |
 | `"part": id, "shift": [x, y, z]` | slides a part to that offset from where the file draws it (not added to earlier shifts). For motion no joint describes, such as trays going round a loop: give one step per leg of the path, each with the total offset reached |
 | `"part": id, "opacity": 0..1` | fades a part or an item, for looking inside |
 
@@ -207,15 +211,17 @@ Scenes are drawn motion only. Nothing checks that a hand fits or that things do 
 
 Inside: **580 wide × 330 deep × 790 high**, so x runs −290 to 290, y from 0 to 330, z from 0 to 790. Panels are
 18 thick. Two shelves, 18 thick, with their top faces at z = 328 and z = 511, which leaves three bays that are
-310, 165 and 279 high. Two doors, each 306 × 826 × 18, hinged on x = ±308 and drawn open at ±105°.
+310, 165 and 279 high. Two doors, each 306 × 826 × 18, hinged on x = ±308 and drawn open: `door_left_swing` at −105 with limits [−115, 0], `door_right_swing` at 105 with limits [0, 115].
 
 `designs/01-open-shelves.pantry.json` is exactly this cabinet with nothing added: parts `cabinet`, `shelf_low`,
 `shelf_high`, `door_left`, `door_right` (all `existing`, as meshes), joints `door_left_swing` and
 `door_right_swing`, and all 38 groceries standing on the shelves. **To add an idea, copy that file**, keep its
-`meshes`, those five parts and the two joints, then add your parts and rearrange the items. For a design that
+`meshes`, those five parts and the two joints, then add your parts and rearrange the items. The cabinet's own axes are the cabinet axes, so anything standing on a shelf or the floor is `"on": "cabinet"` with `at` in cabinet axes (z = 0, 328 or 511). Keep things 20 mm clear of each side at the front, where the hinges are, and leave 5 mm between a sliding part and its neighbours. One product with a fixed and a moving half (a turntable, a basket on runners) is best written as one part. For a design that
 removes the shelves, leave `shelf_low` and `shelf_high` out of `parts`.
 
 ## 11. A complete small file
+
+`examples/wire-baskets.pantry.json` was written from this page alone, starting from the bare cabinet: two wire baskets on slides, a free-turning turntable, twelve groceries, a scene and a build plan.
 
 `examples/under-shelf-drawer.pantry.json` is written by hand with shapes only: a cabinet from seven boxes, two
 bought runners, one made drawer on a slide joint, two items riding in the drawer and one on the cabinet floor,
@@ -229,7 +235,7 @@ a scene and a build plan. Read it next to this page.
 4. Each moving part lists its joints outermost first, and so does everything fixed to it.
 5. Each joint's `value` is the pose the file draws, and lies inside its `limits`.
 6. Items that should ride along have `on`, with `at` measured in that part's own axes.
-7. Nothing pokes through a wall: x within ±290, y within 0 to 330, z within 0 to 790, less the item's own size,
+7. Nothing pokes through a wall (the validator does not check geometry): x within ±290, y within 0 to 330, z within 0 to 790, less the item's own size,
    and under the shelf above it.
 8. Tall items stand behind short ones only if that is the point of the design.
 9. Every scene step names a joint, item or part that exists, and joint targets lie inside the limits.

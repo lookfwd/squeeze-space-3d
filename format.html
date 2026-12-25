@@ -65,7 +65,7 @@ and how to build it. Drop the file on the app, or add it to <code>designs/</code
 <tr>
 <td><code>stats</code></td>
 <td></td>
-<td>object of short strings shown as chips. <code>fit</code>, <code>grab</code> and <code>floor</code> get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written</td>
+<td>object of short strings shown as chips, written by you, not computed: <code>fit</code> is how many of the groceries the design holds, <code>grab</code> how many can be taken without moving another item first, <code>floor</code> the share of shelf floor covered. <code>fit</code>, <code>grab</code> and <code>floor</code> get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written</td>
 </tr>
 <tr>
 <td><code>caution</code></td>
@@ -158,7 +158,7 @@ and how to build it. Drop the file on the app, or add it to <code>designs/</code
 <tr>
 <td><code>grams</code></td>
 <td></td>
-<td>weight of one, for the parts list</td>
+<td>weight of one whole part, for the parts list</td>
 </tr>
 <tr>
 <td><code>shapes</code></td>
@@ -246,7 +246,7 @@ optional <code>at</code>, <code>turn</code>, <code>color</code> and <code>finish
 </tr>
 <tr>
 <td><code>"tube": [[x, y, z], ...]</code></td>
-<td>a round bar through the points (smoothly, if more than two). <code>"d"</code> is required</td>
+<td>a round bar through the points (smoothly, if more than two; for sharp corners use one two-point tube per straight run). <code>"d"</code> is required</td>
 </tr>
 </tbody>
 </table>
@@ -266,7 +266,7 @@ that is 70 deep (<code>-(70 / 2 + 0.5)</code>). After <code>turn: [90, 0, 0]</co
 Each of the three may instead be a base64 string of little-endian float32 (positions, normals) or uint32 (indices).</p>
 <h2>6. Joints</h2>
 <p>A joint is one way of moving. Each gets a slider, and clicking a part runs the joints it hangs on.</p>
-<pre><code class="language-json">{ &quot;name&quot;: &quot;bin_1_slide&quot;, &quot;type&quot;: &quot;slide&quot;, &quot;axis&quot;: [0, -1, 0], &quot;origin&quot;: [0, 4, 0], &quot;limits&quot;: [0, 250], &quot;value&quot;: 0 }
+<pre><code class="language-json">{ &quot;name&quot;: &quot;bin_1_slide&quot;, &quot;type&quot;: &quot;slide&quot;, &quot;axis&quot;: [0, -1, 0], &quot;limits&quot;: [0, 250], &quot;value&quot;: 0 }
 </code></pre>
 <table>
 <thead>
@@ -295,7 +295,7 @@ Each of the three may instead be a base64 string of little-endian float32 (posit
 <tr>
 <td><code>origin</code></td>
 <td>for <code>turn</code></td>
-<td>a point on the turning axis, in cabinet axes, with every joint at its <code>value</code></td>
+<td>a point on the turning axis, in cabinet axes, with every joint at its <code>value</code>. A slide ignores it</td>
 </tr>
 <tr>
 <td><code>value</code></td>
@@ -305,7 +305,7 @@ Each of the three may instead be a base64 string of little-endian float32 (posit
 <tr>
 <td><code>limits</code></td>
 <td></td>
-<td><code>[low, high]</code>; <code>value</code> must lie inside. Leave out for a joint that turns freely</td>
+<td><code>[low, high]</code>; <code>value</code> must lie inside. Leave out for a joint that turns freely, such as a turntable: <code>{ "name": "turntable_spin", "type": "turn", "axis": [0, 0, 1], "origin": [-135, 165, 328] }</code>. Its slider then runs one full turn each way</td>
 </tr>
 </tbody>
 </table>
@@ -317,6 +317,7 @@ then closes them by going to 0.</p>
 <code>"joints": ["carriage_slide", "box_turn"]</code>, outermost first, and the carriage itself has <code>["carriage_slide"]</code>.
 Give the same list to every part that rides along (a handle screwed to the tray, the wheels under the carriage).
 Items stand <code>on</code> a part and ride with it automatically.</p>
+<p>Other keys you may see on joints in the built-in files (<code>moves</code>) are leftovers and do nothing.</p>
 <p>Clicking a part with one or two joints sends them to the other end: a door drawn open swings to 0, a full-turn
 joint goes half a turn, anything else goes to the limit furthest from its <code>value</code>. Click again to undo.</p>
 <h2>7. Items (the groceries)</h2>
@@ -372,8 +373,9 @@ joint goes half a turn, anything else goes to the limit furthest from its <code>
 measured from the part's origin, not from the cabinet's. For a bin drawn with <code>"at": [192, 4, 328]</code> whose floor is
 2.5 mm thick, an item in its middle is <code>"on": "bin", "at": [0, 160, 2.5]</code>. If you are unsure where a part's origin
 is, leave <code>on</code> out, give <code>at</code> in cabinet axes, and accept that the item will not ride along.</p>
+<p>An item's <code>turn</code> on a turned part is applied in the part's own axes, like <code>at</code>.</p>
 <p><code>library/items.json</code> holds the 38 groceries from the photo, each with its size <code>[width, depth, height]</code> and ready-made
-<code>shapes</code> standing on z = 0 and facing the front. Copy the <code>shapes</code> and add <code>id</code>, <code>on</code>, <code>at</code> and <code>turn</code>.</p>
+<code>shapes</code> standing on z = 0 and facing the front, with the origin at the centre of the footprint. Copy the <code>shapes</code> and add <code>id</code>, <code>on</code>, <code>at</code> and <code>turn</code>. You may reuse the catalogue <code>id</code>.</p>
 <h2>8. Scenes</h2>
 <p>A scene is a button that plays a list of timed steps. Playing one first puts everything back.</p>
 <pre><code class="language-json">{ &quot;title&quot;: &quot;Fetch the baking powder&quot;, &quot;steps&quot;: [
@@ -396,7 +398,7 @@ is, leave <code>on</code> out, give <code>at</code> in cabinet axes, and accept 
 </tr>
 <tr>
 <td><code>"item": id, "to": [x, y, z]</code></td>
-<td>carries the item's origin to that point in <strong>cabinet axes</strong>, arcing <code>"lift"</code> mm higher on the way. After its last carry an item fades away: it has been taken out</td>
+<td>carries the item's origin, from wherever it is when the step starts (so pull the bin out first), to that point in <strong>cabinet axes</strong>, arcing <code>"lift"</code> mm higher on the way. From then on it no longer rides with the part it stood on. After its last carry an item fades away: it has been taken out</td>
 </tr>
 <tr>
 <td><code>"part": id, "shift": [x, y, z]</code></td>
@@ -428,13 +430,14 @@ is, leave <code>on</code> out, give <code>at</code> in cabinet axes, and accept 
 <h2>10. The cabinet these designs share</h2>
 <p>Inside: <strong>580 wide × 330 deep × 790 high</strong>, so x runs −290 to 290, y from 0 to 330, z from 0 to 790. Panels are
 18 thick. Two shelves, 18 thick, with their top faces at z = 328 and z = 511, which leaves three bays that are
-310, 165 and 279 high. Two doors, each 306 × 826 × 18, hinged on x = ±308 and drawn open at ±105°.</p>
+310, 165 and 279 high. Two doors, each 306 × 826 × 18, hinged on x = ±308 and drawn open: <code>door_left_swing</code> at −105 with limits [−115, 0], <code>door_right_swing</code> at 105 with limits [0, 115].</p>
 <p><code>designs/01-open-shelves.pantry.json</code> is exactly this cabinet with nothing added: parts <code>cabinet</code>, <code>shelf_low</code>,
 <code>shelf_high</code>, <code>door_left</code>, <code>door_right</code> (all <code>existing</code>, as meshes), joints <code>door_left_swing</code> and
 <code>door_right_swing</code>, and all 38 groceries standing on the shelves. <strong>To add an idea, copy that file</strong>, keep its
-<code>meshes</code>, those five parts and the two joints, then add your parts and rearrange the items. For a design that
+<code>meshes</code>, those five parts and the two joints, then add your parts and rearrange the items. The cabinet's own axes are the cabinet axes, so anything standing on a shelf or the floor is <code>"on": "cabinet"</code> with <code>at</code> in cabinet axes (z = 0, 328 or 511). Keep things 20 mm clear of each side at the front, where the hinges are, and leave 5 mm between a sliding part and its neighbours. One product with a fixed and a moving half (a turntable, a basket on runners) is best written as one part. For a design that
 removes the shelves, leave <code>shelf_low</code> and <code>shelf_high</code> out of <code>parts</code>.</p>
 <h2>11. A complete small file</h2>
+<p><code>examples/wire-baskets.pantry.json</code> was written from this page alone, starting from the bare cabinet: two wire baskets on slides, a free-turning turntable, twelve groceries, a scene and a build plan.</p>
 <p><code>examples/under-shelf-drawer.pantry.json</code> is written by hand with shapes only: a cabinet from seven boxes, two
 bought runners, one made drawer on a slide joint, two items riding in the drawer and one on the cabinet floor,
 a scene and a build plan. Read it next to this page.</p>
@@ -446,7 +449,7 @@ a scene and a build plan. Read it next to this page.</p>
 <li>Each moving part lists its joints outermost first, and so does everything fixed to it.</li>
 <li>Each joint's <code>value</code> is the pose the file draws, and lies inside its <code>limits</code>.</li>
 <li>Items that should ride along have <code>on</code>, with <code>at</code> measured in that part's own axes.</li>
-<li>Nothing pokes through a wall: x within ±290, y within 0 to 330, z within 0 to 790, less the item's own size,
+<li>Nothing pokes through a wall (the validator does not check geometry): x within ±290, y within 0 to 330, z within 0 to 790, less the item's own size,
    and under the shelf above it.</li>
 <li>Tall items stand behind short ones only if that is the point of the design.</li>
 <li>Every scene step names a joint, item or part that exists, and joint targets lie inside the limits.</li>

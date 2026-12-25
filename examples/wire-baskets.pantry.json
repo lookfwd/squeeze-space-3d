@@ -1,0 +1,3261 @@
+{
+ "format": "pantry-design/1",
+ "title": "Wire baskets and a turntable",
+ "about": "Two pull-out wire baskets on the cabinet floor and a lazy Susan on the middle shelf.",
+ "stats": {
+  "fit": "12",
+  "grab": "12"
+ },
+ "caution": "A loaded basket pulled all the way out can tip forward: fix the runners down and keep heavy things at the back.",
+ "meshes": {
+  "m0": {
+   "positions": "AACkwwAArkMAgFtEAACkwwAArkMAAEpEAACkwwAAGMIAAEpEAACkwwAAGMIAgFtEAACkwwAAGMIAAEpEAACkQwAAGMIAAEpEAACkQwAAGMIAgFtEAACkwwAAGMIAgFtEAACkwwAAGMIAAEpEAACkwwAArkMAAEpEAACawwAAAAAAAEpEAACawwAArkMAAEpEAACaQwAAAAAAAEpEAACaQwAArkMAAEpEAACkQwAAGMIAAEpEAACkQwAArkMAAEpEAACkwwAArkMAgFtEAACkQwAAGMIAgFtEAACkQwAArkMAgFtEAACkwwAAGMIAgFtEAACkwwAArkMAgFtEAACawwAArkMAAEpEAACkwwAArkMAAEpEAACaQwAArkMAAEpEAACawwAArkMAgGXEAACaQwAArkMAgGXEAACkQwAArkMAgFtEAACkQwAArkMAAEpEAACawwAAkMEAAE/EAACawwAAkMEAAJDBAACawwAAAAAAAJDBAACawwAAAAAAAEpEAACawwAAAEIAAE/EAACawwAArkMAgGXEAACawwAAAEIAgGXEAACawwAArkMAAEpEAACawwAAkMEAAJDBAACawwAAkMEAAE/EAAB5wwAAkMEAAJzCAAB5wwAAkMEAgD3EAABswgAAkMEAAJzCAABswgAAkMEAgD3EAADAvwAAkMEAAJDBAADAvwAAkMEAgEzEAADAPwAAkMEAgEzEAADAPwAAkMEAAJDBAABsQgAAkMEAAJzCAABsQgAAkMEAgD3EAAB5QwAAkMEAAJzCAAB5QwAAkMEAgD3EAACaQwAAkMEAAJDBAACaQwAAkMEAAE/EAACawwAAAEIAAE/EAACaQwAAAEIAAE/EAACaQwAAkMEAAE/EAACawwAAkMEAAE/EAACawwAAkMEAAJDBAADAvwAAkMEAAJDBAACawwAAAAAAAJDBAADAvwAAUMEAAJDBAADAPwAAUMEAAJDBAACaQwAAkMEAAJDBAADAPwAAkMEAAJDBAACaQwAAAAAAAJDBAACawwAAAAAAAEpEAACawwAAAAAAAJDBAACRwwAAAAAAgEVEAACRwwAAAAAAAAAAAACRQwAAAAAAgEVEAACRQwAAAAAAAAAAAACaQwAAAAAAAEpEAACaQwAAAAAAAJDBAACaQwAAAEIAgGXEAACaQwAAAEIAAE/EAACawwAAAEIAAE/EAACawwAAAEIAgGXEAACaQwAArkMAgGXEAACaQwAAAEIAgGXEAACawwAAAEIAgGXEAACawwAArkMAgGXEAACRwwAApUMAAAAAAACRwwAAAAAAgEVEAACRwwAAAAAAAAAAAACRwwAApUMAgEVEAACRQwAApUMAAAAAAACRwwAAAAAAAAAAAACRQwAAAAAAAAAAAACRwwAApUMAAAAAAACRQwAApUMAgEVEAACRQwAAAAAAgEVEAACRwwAAAAAAgEVEAACRwwAApUMAgEVEAACRwwAApUMAAAAAAACRQwAApUMAAAAAAACRQwAApUMAgEVEAACRwwAApUMAgEVEAAB5wwAAkMEAAJzCAAB5wwAAUMEAgD3EAAB5wwAAUMEAAJzCAAB5wwAAkMEAgD3EAAB5wwAAUMEAgD3EAABswgAAkMEAgD3EAABswgAAUMEAgD3EAAB5wwAAkMEAgD3EAAB5wwAAUMEAAJzCAABswgAAUMEAAJzCAABswgAAkMEAAJzCAAB5wwAAkMEAAJzCAABswgAAUMEAgD3EAABswgAAUMEAAJzCAAB5wwAAUMEAAJzCAAB5wwAAUMEAgD3EAABswgAAkMEAAJzCAABswgAAUMEAAJzCAABswgAAUMEAgD3EAABswgAAkMEAgD3EAADAvwAAkMEAAJDBAADAvwAAUMEAgEzEAADAvwAAUMEAAJDBAADAvwAAkMEAgEzEAADAvwAAUMEAgEzEAADAPwAAkMEAgEzEAADAPwAAUMEAgEzEAADAvwAAkMEAgEzEAADAPwAAUMEAgEzEAADAPwAAUMEAAJDBAADAvwAAUMEAAJDBAADAvwAAUMEAgEzEAADAPwAAkMEAAJDBAADAPwAAUMEAAJDBAADAPwAAUMEAgEzEAADAPwAAkMEAgEzEAABsQgAAkMEAAJzCAABsQgAAUMEAgD3EAABsQgAAUMEAAJzCAABsQgAAkMEAgD3EAABsQgAAkMEAgD3EAAB5QwAAUMEAgD3EAABsQgAAUMEAgD3EAAB5QwAAkMEAgD3EAABsQgAAkMEAAJzCAABsQgAAUMEAAJzCAAB5QwAAUMEAAJzCAAB5QwAAkMEAAJzCAAB5QwAAUMEAAJzCAABsQgAAUMEAAJzCAABsQgAAUMEAgD3EAAB5QwAAUMEAgD3EAAB5QwAAkMEAAJzCAAB5QwAAUMEAAJzCAAB5QwAAUMEAgD3EAAB5QwAAkMEAgD3EAACRQwAApUMAAAAAAACRQwAAAAAAAAAAAACRQwAAAAAAgEVEAACRQwAApUMAgEVEAACaQwAAkMEAAE/EAACaQwAAAEIAAE/EAACaQwAAAAAAAJDBAACaQwAArkMAgGXEAACaQwAAAAAAAEpEAACaQwAAkMEAAJDBAACaQwAAAEIAgGXEAACaQwAArkMAAEpEAACkQwAArkMAgFtEAACkQwAAGMIAAEpEAACkQwAArkMAAEpEAACkQwAAGMIAgFtE",
+   "normals": "AACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAA",
+   "indices": "AAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAUAAAAGAAAABAAAAAYAAAAHAAAACAAAAAkAAAAKAAAACgAAAAkAAAALAAAACAAAAAoAAAAMAAAADAAAAA0AAAAOAAAACAAAAAwAAAAOAAAADgAAAA0AAAAPAAAAEAAAABEAAAASAAAAEAAAABMAAAARAAAAFAAAABUAAAAWAAAAFQAAABcAAAAYAAAAFAAAABcAAAAVAAAAFwAAABkAAAAYAAAAFAAAABoAAAAXAAAAGgAAABsAAAAXAAAAHAAAAB0AAAAeAAAAHgAAAB8AAAAgAAAAHAAAAB4AAAAgAAAAIAAAAB8AAAAhAAAAIgAAACAAAAAhAAAAIQAAAB8AAAAjAAAAJAAAACUAAAAmAAAAJgAAACUAAAAnAAAAJAAAACYAAAAoAAAAJwAAACUAAAApAAAAKAAAACkAAAAqAAAAJAAAACgAAAAqAAAAKgAAACkAAAArAAAAKQAAACUAAAArAAAAKwAAACUAAAAsAAAALQAAACwAAAAuAAAALgAAACwAAAAvAAAALQAAAC4AAAAwAAAALwAAACwAAAAxAAAAMAAAADEAAAAyAAAALQAAADAAAAAyAAAAMgAAADEAAAAzAAAAMQAAACwAAAAzAAAALAAAACUAAAAzAAAANAAAADUAAAA2AAAANAAAADYAAAA3AAAAOAAAADkAAAA6AAAAOQAAADsAAAA6AAAAOwAAADwAAAA6AAAAPAAAAD0AAAA6AAAAPgAAAD0AAAA8AAAAPQAAAD8AAAA6AAAAQAAAAEEAAABCAAAAQgAAAEEAAABDAAAAQAAAAEIAAABEAAAAQwAAAEEAAABFAAAARAAAAEUAAABGAAAAQAAAAEQAAABGAAAARgAAAEUAAABHAAAARQAAAEEAAABHAAAASAAAAEkAAABKAAAASAAAAEoAAABLAAAATAAAAE0AAABOAAAATAAAAE4AAABPAAAAUAAAAFEAAABSAAAAUAAAAFMAAABRAAAAVAAAAFUAAABWAAAAVAAAAFcAAABVAAAAWAAAAFkAAABaAAAAWAAAAFoAAABbAAAAXAAAAF0AAABeAAAAXAAAAF4AAABfAAAAYAAAAGEAAABiAAAAYAAAAGMAAABhAAAAZAAAAGUAAABmAAAAZAAAAGcAAABlAAAAaAAAAGkAAABqAAAAaAAAAGoAAABrAAAAbAAAAG0AAABuAAAAbAAAAG4AAABvAAAAcAAAAHEAAAByAAAAcAAAAHIAAABzAAAAdAAAAHUAAAB2AAAAdAAAAHcAAAB1AAAAeAAAAHkAAAB6AAAAeAAAAHsAAAB5AAAAfAAAAH0AAAB+AAAAfAAAAH4AAAB/AAAAgAAAAIEAAACCAAAAgAAAAIIAAACDAAAAhAAAAIUAAACGAAAAhAAAAIcAAACFAAAAiAAAAIkAAACKAAAAiAAAAIsAAACJAAAAjAAAAI0AAACOAAAAjAAAAI4AAACPAAAAkAAAAJEAAACSAAAAkAAAAJIAAACTAAAAlAAAAJUAAACWAAAAlAAAAJYAAACXAAAAmAAAAJkAAACaAAAAmAAAAJoAAACbAAAAnAAAAJ0AAACeAAAAnQAAAJ8AAACgAAAAnAAAAJ4AAAChAAAAngAAAJ0AAACgAAAAogAAAJ8AAACdAAAAnwAAAKMAAACgAAAApAAAAKUAAACmAAAApAAAAKcAAAClAAAA"
+  },
+  "m1": {
+   "positions": "AICQwwAApEMAAAAAAICQwwAAAEAAAAAAAICQwwAAAEAAAJBBAICQwwAApEMAAJBBAICQwwAAAEAAAAAAAICQQwAAAEAAAAAAAICQQwAAAEAAAJBBAICQwwAAAEAAAJBBAICQQwAApEMAAAAAAICQQwAAAEAAAAAAAICQwwAAAEAAAAAAAICQwwAApEMAAAAAAICQQwAApEMAAJBBAICQwwAAAEAAAJBBAICQQwAAAEAAAJBBAICQwwAApEMAAJBBAICQwwAApEMAAAAAAICQQwAApEMAAJBBAICQQwAApEMAAAAAAICQwwAApEMAAJBBAICQQwAApEMAAAAAAICQQwAAAEAAAJBBAICQQwAAAEAAAAAAAICQQwAApEMAAJBB",
+   "normals": "AACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAA",
+   "indices": "AAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAUAAAAGAAAABAAAAAYAAAAHAAAACAAAAAkAAAAKAAAACAAAAAoAAAALAAAADAAAAA0AAAAOAAAADAAAAA8AAAANAAAAEAAAABEAAAASAAAAEAAAABMAAAARAAAAFAAAABUAAAAWAAAAFAAAABcAAAAVAAAA"
+  },
+  "m2": {
+   "positions": "AAAZwwAAAAAAgE5EAAAZwwAAAAAAAAAAAAAZwwAAkMEAAAAAAAAZwwAAkMEAgE5EAAAZwwAAkMEAgE5EAAAZwwAAkMEAAAAAAAC6wgAAkMEAgD9EAAC6wgAAkMEAAHBCAAC6QgAAkMEAgD9EAAC6QgAAkMEAAHBCc5HcQgAAkMHcZ+FCc5HcQgAAkMEkmNZCL/fgQgAAkMFMSOtCL/fgQgAAkMG0t8xCAADpQgAAkMFEhPJCAADpQgAAkMG8e8VCQkjzQgAAkMGK2/VCQkjzQgAAkMF2JMJC0Qj+QgAAkME7uvRC0Qj+QgAAkMHFRcNC3rIDQwAAkMFfUu9C3rIDQwAAkMGhrchCR+AGQwAAkME9k+ZCAAAIQwAAkMEAANxCAAAZQwAAkMEAgE5EAAAZQwAAkMEAAAAAR+AGQwAAkMHDbNFCAAAZwwAAAAAAAAAAAAAZQwAAAAAAAAAAAAAZQwAAkMEAAAAAAAAZwwAAkMEAAAAAAAAZwwAAAAAAgE5EAAAZQwAAkMEAgE5EAAAZQwAAAAAAgE5EAAAZwwAAkMEAgE5EAAAZwwAAAAAAAAAAAAAZQwAAAAAAgE5EAAAZQwAAAAAAAAAAAAAZwwAAAAAAgE5EAAC6wgAAUMEAgD9EAAC6wgAAkMEAAHBCAAC6wgAAUMEAAHBCAAC6wgAAkMEAgD9EAAC6wgAAUMEAAHBCAAC6QgAAkMEAAHBCAAC6QgAAUMEAAHBCAAC6wgAAkMEAAHBCAAC6wgAAUMEAgD9EAAC6QgAAUMEAgD9EAAC6QgAAkMEAgD9EAAC6wgAAkMEAgD9EAAC6wgAAUMEAAHBCAAC6QgAAUMEAAHBCAAC6QgAAUMEAgD9EAAC6wgAAUMEAgD9EAAC6QgAAUMEAgD9EAAC6QgAAUMEAAHBCAAC6QgAAkMEAAHBCAAC6QgAAkMEAgD9ER+AGQwAAIMLDbNFCAAAIQwAAIMIAANxCR+AGQwAAIMI9k+ZC3rIDQwAAIMKhrchC3rIDQwAAIMJfUu9C0Qj+QgAAIMLFRcNC0Qj+QgAAIMI7uvRCQkjzQgAAIMJ2JMJCQkjzQgAAIMKK2/VCAADpQgAAIMK8e8VCAADpQgAAIMJEhPJCL/fgQgAAIMK0t8xCL/fgQgAAIMJMSOtCc5HcQgAAIMIkmNZCc5HcQgAAIMLcZ+FCAAAIQwAAkMEAANxCR+AGQwAAkME9k+ZCAAAIQwAAIMIAANxCR+AGQwAAIMI9k+ZC3rIDQwAAkMFfUu9C3rIDQwAAIMJfUu9C0Qj+QgAAkME7uvRC0Qj+QgAAIMI7uvRCQkjzQgAAkMGK2/VCQkjzQgAAIMKK2/VCAADpQgAAkMFEhPJCAADpQgAAIMJEhPJCL/fgQgAAkMFMSOtCL/fgQgAAIMJMSOtCc5HcQgAAkMHcZ+FCc5HcQgAAIMLcZ+FCc5HcQgAAkMEkmNZCc5HcQgAAIMIkmNZCL/fgQgAAkMG0t8xCL/fgQgAAIMK0t8xCAADpQgAAkMG8e8VCAADpQgAAIMK8e8VCQkjzQgAAkMF2JMJCQkjzQgAAIMJ2JMJC0Qj+QgAAkMHFRcNC0Qj+QgAAIMLFRcNC3rIDQwAAkMGhrchC3rIDQwAAIMKhrchCR+AGQwAAkMHDbNFCR+AGQwAAIMLDbNFCAAAZQwAAAAAAgE5EAAAZQwAAkMEAAAAAAAAZQwAAAAAAAAAAAAAZQwAAkMEAgE5E",
+   "normals": "AACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAPwAAAAAAAAAAHd5pPwAAAADNP9A+AACAPwAAAAAAAAAAHd5pPwAAAADNP9A+J0wrPwAAAAC7Pj4/J0wrPwAAAAC7Pj4/eTeePgAAAABxeHM/eTeePgAAAABxeHM/ERPWvQAAAAD8mH4/ERPWvQAAAAD8mH4/////vgAAAADYs10/////vgAAAADYs10/vhtPvwAAAAAWeRY/vhtPvwAAAAAWeRY/4md6vwAAAADF5lQ+4md6vwAAAADF5lQ+4md6vwAAAADF5lS+4md6vwAAAADF5lS+vhtPvwAAAAAWeRa/vhtPvwAAAAAWeRa/////vgAAAADYs12/////vgAAAADYs12/ERPWvQAAAAD8mH6/ERPWvQAAAAD8mH6/eTeePgAAAABxeHO/eTeePgAAAABxeHO/J0wrPwAAAAC7Pj6/J0wrPwAAAAC7Pj6/Hd5pPwAAAADNP9C+Hd5pPwAAAADNP9C+AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAA",
+   "indices": "AAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAUAAAAGAAAABgAAAAUAAAAHAAAABAAAAAYAAAAIAAAABwAAAAUAAAAJAAAACAAAAAkAAAAKAAAACgAAAAkAAAALAAAACAAAAAoAAAAMAAAACwAAAAkAAAANAAAACAAAAAwAAAAOAAAADQAAAAkAAAAPAAAACAAAAA4AAAAQAAAADwAAAAkAAAARAAAACAAAABAAAAASAAAAEQAAAAkAAAATAAAACAAAABIAAAAUAAAAEwAAAAkAAAAVAAAACAAAABQAAAAWAAAACAAAABYAAAAXAAAACAAAABcAAAAYAAAABAAAAAgAAAAYAAAAGAAAABcAAAAZAAAAFwAAABoAAAAZAAAAGgAAABUAAAAZAAAAFQAAAAkAAAAZAAAACQAAAAUAAAAZAAAAGwAAABwAAAAdAAAAGwAAAB0AAAAeAAAAHwAAACAAAAAhAAAAHwAAACIAAAAgAAAAIwAAACQAAAAlAAAAIwAAACYAAAAkAAAAJwAAACgAAAApAAAAJwAAACoAAAAoAAAAKwAAACwAAAAtAAAAKwAAAC4AAAAsAAAALwAAADAAAAAxAAAALwAAADEAAAAyAAAAMwAAADQAAAA1AAAAMwAAADUAAAA2AAAANwAAADgAAAA5AAAANwAAADkAAAA6AAAAOwAAADwAAAA9AAAAOwAAAD0AAAA+AAAAPgAAAD0AAAA/AAAAPgAAAD8AAABAAAAAQAAAAD8AAABBAAAAQAAAAEEAAABCAAAAQgAAAEEAAABDAAAAQgAAAEMAAABEAAAARAAAAEMAAABFAAAARAAAAEUAAABGAAAARgAAAEUAAABHAAAARgAAAEcAAABIAAAASAAAAEcAAABJAAAASgAAAEsAAABMAAAATQAAAEwAAABLAAAASwAAAE4AAABNAAAATwAAAE0AAABOAAAATgAAAFAAAABPAAAAUQAAAE8AAABQAAAAUAAAAFIAAABRAAAAUwAAAFEAAABSAAAAUgAAAFQAAABTAAAAVQAAAFMAAABUAAAAVAAAAFYAAABVAAAAVwAAAFUAAABWAAAAVgAAAFgAAABXAAAAWQAAAFcAAABYAAAAWAAAAFoAAABZAAAAWwAAAFkAAABaAAAAWgAAAFwAAABbAAAAXQAAAFsAAABcAAAAXAAAAF4AAABdAAAAXwAAAF0AAABeAAAAXgAAAGAAAABfAAAAYQAAAF8AAABgAAAAYAAAAGIAAABhAAAAYwAAAGEAAABiAAAAYgAAAGQAAABjAAAAZQAAAGMAAABkAAAAZAAAAGYAAABlAAAAZwAAAGUAAABmAAAAZgAAAEoAAABnAAAATAAAAGcAAABKAAAAaAAAAGkAAABqAAAAaAAAAGsAAABpAAAA"
+  },
+  "m3": {
+   "positions": "AAAZwwAAAAAAgE5EAAAZwwAAAAAAAAAAAAAZwwAAkMEAAAAAAAAZwwAAkMEAgE5EAAAZwwAAkMEAgE5EAAAZwwAAkMEAAAAARrcHwwAAkMHcZ+FCRrcHwwAAkMEkmNZCaYQFwwAAkMFMSOtCaYQFwwAAkMG0t8xCAIABwwAAkMFEhPJCAIABwwAAkMG8e8VCvrf4wgAAkMGK2/VCvrf4wgAAkMF2JMJCL/ftwgAAkME7uvRCL/ftwgAAkMHFRcNCRJrkwgAAkMFfUu9CRJrkwgAAkMGhrchCcT/ewgAAkME9k+ZCcT/ewgAAkMHDbNFCAADcwgAAkMEAANxCAAC6wgAAkMEAgD9EAAC6wgAAkMEAAHBCAAC6QgAAkMEAgD9EAAC6QgAAkMEAAHBCAAAZQwAAkMEAgE5EAAAZQwAAkMEAAAAAAAAZwwAAAAAAAAAAAAAZQwAAAAAAAAAAAAAZQwAAkMEAAAAAAAAZwwAAkMEAAAAAAAAZwwAAAAAAgE5EAAAZQwAAkMEAgE5EAAAZQwAAAAAAgE5EAAAZwwAAkMEAgE5EAAAZwwAAAAAAAAAAAAAZQwAAAAAAgE5EAAAZQwAAAAAAAAAAAAAZwwAAAAAAgE5EcT/ewgAAIMLDbNFCAADcwgAAIMIAANxCcT/ewgAAIMI9k+ZCRJrkwgAAIMKhrchCRJrkwgAAIMJfUu9CL/ftwgAAIMLFRcNCL/ftwgAAIMI7uvRCvrf4wgAAIMJ2JMJCvrf4wgAAIMKK2/VCAIABwwAAIMK8e8VCAIABwwAAIMJEhPJCaYQFwwAAIMK0t8xCaYQFwwAAIMJMSOtCRrcHwwAAIMIkmNZCRrcHwwAAIMLcZ+FCAADcwgAAkMEAANxCcT/ewgAAkME9k+ZCAADcwgAAIMIAANxCcT/ewgAAIMI9k+ZCRJrkwgAAkMFfUu9CRJrkwgAAIMJfUu9CL/ftwgAAkME7uvRCL/ftwgAAIMI7uvRCvrf4wgAAkMGK2/VCvrf4wgAAIMKK2/VCAIABwwAAkMFEhPJCAIABwwAAIMJEhPJCaYQFwwAAkMFMSOtCaYQFwwAAIMJMSOtCRrcHwwAAkMHcZ+FCRrcHwwAAIMLcZ+FCRrcHwwAAkMEkmNZCRrcHwwAAIMIkmNZCaYQFwwAAkMG0t8xCaYQFwwAAIMK0t8xCAIABwwAAkMG8e8VCAIABwwAAIMK8e8VCvrf4wgAAkMF2JMJCvrf4wgAAIMJ2JMJCL/ftwgAAkMHFRcNCL/ftwgAAIMLFRcNCRJrkwgAAkMGhrchCRJrkwgAAIMKhrchCcT/ewgAAkMHDbNFCcT/ewgAAIMLDbNFCAAC6wgAAUMEAgD9EAAC6wgAAkMEAAHBCAAC6wgAAUMEAAHBCAAC6wgAAkMEAgD9EAAC6wgAAUMEAAHBCAAC6QgAAkMEAAHBCAAC6QgAAUMEAAHBCAAC6wgAAkMEAAHBCAAC6wgAAUMEAgD9EAAC6QgAAUMEAgD9EAAC6QgAAkMEAgD9EAAC6wgAAkMEAgD9EAAC6wgAAUMEAAHBCAAC6QgAAUMEAAHBCAAC6QgAAUMEAgD9EAAC6wgAAUMEAgD9EAAC6QgAAUMEAgD9EAAC6QgAAUMEAAHBCAAC6QgAAkMEAAHBCAAC6QgAAkMEAgD9EAAAZQwAAAAAAgE5EAAAZQwAAkMEAAAAAAAAZQwAAAAAAAAAAAAAZQwAAkMEAgE5E",
+   "normals": "AACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAPwAAAAAAAAAAHt5pPwAAAADGP9A+AACAPwAAAAAAAAAAHt5pPwAAAADGP9A+J0wrPwAAAAC7Pj4/J0wrPwAAAAC7Pj4/eTeePgAAAABxeHM/eTeePgAAAABxeHM/ERPWvQAAAAD8mH4/ERPWvQAAAAD8mH4/////vgAAAADYs10/////vgAAAADYs10/whtPvwAAAAAReRY/whtPvwAAAAAReRY/4md6vwAAAADN5lQ+4md6vwAAAADN5lQ+4md6vwAAAADN5lS+4md6vwAAAADN5lS+whtPvwAAAAAReRa/whtPvwAAAAAReRa/////vgAAAADYs12/////vgAAAADYs12/ERPWvQAAAAD8mH6/ERPWvQAAAAD8mH6/eTeePgAAAABxeHO/eTeePgAAAABxeHO/J0wrPwAAAAC7Pj6/J0wrPwAAAAC7Pj6/Ht5pPwAAAADGP9C+Ht5pPwAAAADGP9C+AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAA",
+   "indices": "AAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAUAAAAGAAAABgAAAAUAAAAHAAAABAAAAAYAAAAIAAAABwAAAAUAAAAJAAAABAAAAAgAAAAKAAAACQAAAAUAAAALAAAABAAAAAoAAAAMAAAACwAAAAUAAAANAAAABAAAAAwAAAAOAAAADQAAAAUAAAAPAAAABAAAAA4AAAAQAAAADwAAAAUAAAARAAAABAAAABAAAAASAAAAEQAAAAUAAAATAAAABAAAABIAAAAUAAAABAAAABQAAAAVAAAAFQAAABQAAAAWAAAAFAAAABMAAAAWAAAAEwAAAAUAAAAWAAAABAAAABUAAAAXAAAAFgAAAAUAAAAYAAAAFwAAABgAAAAZAAAABAAAABcAAAAZAAAAGQAAABgAAAAaAAAAGAAAAAUAAAAaAAAAGwAAABwAAAAdAAAAGwAAAB0AAAAeAAAAHwAAACAAAAAhAAAAHwAAACIAAAAgAAAAIwAAACQAAAAlAAAAIwAAACYAAAAkAAAAJwAAACgAAAApAAAAJwAAACkAAAAqAAAAKgAAACkAAAArAAAAKgAAACsAAAAsAAAALAAAACsAAAAtAAAALAAAAC0AAAAuAAAALgAAAC0AAAAvAAAALgAAAC8AAAAwAAAAMAAAAC8AAAAxAAAAMAAAADEAAAAyAAAAMgAAADEAAAAzAAAAMgAAADMAAAA0AAAANAAAADMAAAA1AAAANgAAADcAAAA4AAAAOQAAADgAAAA3AAAANwAAADoAAAA5AAAAOwAAADkAAAA6AAAAOgAAADwAAAA7AAAAPQAAADsAAAA8AAAAPAAAAD4AAAA9AAAAPwAAAD0AAAA+AAAAPgAAAEAAAAA/AAAAQQAAAD8AAABAAAAAQAAAAEIAAABBAAAAQwAAAEEAAABCAAAAQgAAAEQAAABDAAAARQAAAEMAAABEAAAARAAAAEYAAABFAAAARwAAAEUAAABGAAAARgAAAEgAAABHAAAASQAAAEcAAABIAAAASAAAAEoAAABJAAAASwAAAEkAAABKAAAASgAAAEwAAABLAAAATQAAAEsAAABMAAAATAAAAE4AAABNAAAATwAAAE0AAABOAAAATgAAAFAAAABPAAAAUQAAAE8AAABQAAAAUAAAAFIAAABRAAAAUwAAAFEAAABSAAAAUgAAADYAAABTAAAAOAAAAFMAAAA2AAAAVAAAAFUAAABWAAAAVAAAAFcAAABVAAAAWAAAAFkAAABaAAAAWAAAAFsAAABZAAAAXAAAAF0AAABeAAAAXAAAAF4AAABfAAAAYAAAAGEAAABiAAAAYAAAAGIAAABjAAAAZAAAAGUAAABmAAAAZAAAAGYAAABnAAAAaAAAAGkAAABqAAAAaAAAAGsAAABpAAAA"
+  }
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "name": "Pantry cabinet",
+   "mesh": "m0",
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "color": "#f3f1ec",
+   "material": "MDF",
+   "grams": 181816.1,
+   "kind": "existing"
+  },
+  {
+   "id": "shelf_low",
+   "name": "Cabinet shelf",
+   "mesh": "m1",
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    310,
+    1
+   ],
+   "color": "#f3f1ec",
+   "material": "MDF",
+   "grams": 2543.8,
+   "kind": "existing"
+  },
+  {
+   "id": "shelf_high",
+   "name": "Cabinet shelf",
+   "mesh": "m1",
+   "matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    493,
+    1
+   ],
+   "color": "#f3f1ec",
+   "material": "MDF",
+   "grams": 2543.8,
+   "kind": "existing"
+  },
+  {
+   "id": "door_left",
+   "name": "Cabinet door",
+   "mesh": "m2",
+   "matrix": [
+    -0.25882,
+    -0.96593,
+    0,
+    0,
+    0.96593,
+    -0.25882,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -347.59931,
+    -147.78665,
+    -18,
+    1
+   ],
+   "color": "#f3f1ec",
+   "material": "MDF",
+   "grams": 2928.5,
+   "kind": "existing",
+   "joints": [
+    "door_left_swing"
+   ]
+  },
+  {
+   "id": "door_right",
+   "name": "Cabinet door",
+   "mesh": "m3",
+   "matrix": [
+    -0.25882,
+    0.96593,
+    0,
+    0,
+    -0.96593,
+    -0.25882,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    347.59931,
+    -147.78665,
+    -18,
+    1
+   ],
+   "color": "#f3f1ec",
+   "material": "MDF",
+   "grams": 2928.5,
+   "kind": "existing",
+   "joints": [
+    "door_right_swing"
+   ]
+  },
+  {
+   "id": "basket_left",
+   "name": "Pull-out wire basket",
+   "kind": "buy",
+   "buy": "Pull-out wire basket on floor runners, 270 wide x 310 deep x 120 high",
+   "material": "chromed steel wire",
+   "color": "#c9ccd0",
+   "grams": 900,
+   "at": [
+    -140,
+    5,
+    0
+   ],
+   "joints": [
+    "basket_left_slide"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       1.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       -133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       118
+      ],
+      [
+       133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       118
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       118
+      ],
+      [
+       -133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       118
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -114.0,
+       1.5,
+       10
+      ],
+      [
+       -114.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -95.0,
+       1.5,
+       10
+      ],
+      [
+       -95.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -76.0,
+       1.5,
+       10
+      ],
+      [
+       -76.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -57.0,
+       1.5,
+       10
+      ],
+      [
+       -57.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -38.0,
+       1.5,
+       10
+      ],
+      [
+       -38.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -19.0,
+       1.5,
+       10
+      ],
+      [
+       -19.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       1.5,
+       10
+      ],
+      [
+       0.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       19.0,
+       1.5,
+       10
+      ],
+      [
+       19.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       38.0,
+       1.5,
+       10
+      ],
+      [
+       38.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       57.0,
+       1.5,
+       10
+      ],
+      [
+       57.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       76.0,
+       1.5,
+       10
+      ],
+      [
+       76.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       95.0,
+       1.5,
+       10
+      ],
+      [
+       95.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       114.0,
+       1.5,
+       10
+      ],
+      [
+       114.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       -133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       52.666666666666664,
+       10
+      ],
+      [
+       -133.5,
+       52.666666666666664,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       52.666666666666664,
+       10
+      ],
+      [
+       133.5,
+       52.666666666666664,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       103.83333333333333,
+       10
+      ],
+      [
+       -133.5,
+       103.83333333333333,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       103.83333333333333,
+       10
+      ],
+      [
+       133.5,
+       103.83333333333333,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       155.0,
+       10
+      ],
+      [
+       -133.5,
+       155.0,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       155.0,
+       10
+      ],
+      [
+       133.5,
+       155.0,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       206.16666666666666,
+       10
+      ],
+      [
+       -133.5,
+       206.16666666666666,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       206.16666666666666,
+       10
+      ],
+      [
+       133.5,
+       206.16666666666666,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       257.33333333333337,
+       10
+      ],
+      [
+       -133.5,
+       257.33333333333337,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       257.33333333333337,
+       10
+      ],
+      [
+       133.5,
+       257.33333333333337,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       10
+      ],
+      [
+       -133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       308.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -89.0,
+       1.5,
+       10
+      ],
+      [
+       -89.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -89.0,
+       308.5,
+       10
+      ],
+      [
+       -89.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -44.5,
+       1.5,
+       10
+      ],
+      [
+       -44.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -44.5,
+       308.5,
+       10
+      ],
+      [
+       -44.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       1.5,
+       10
+      ],
+      [
+       0.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       308.5,
+       10
+      ],
+      [
+       0.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       44.5,
+       1.5,
+       10
+      ],
+      [
+       44.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       44.5,
+       308.5,
+       10
+      ],
+      [
+       44.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       89.0,
+       1.5,
+       10
+      ],
+      [
+       89.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       89.0,
+       308.5,
+       10
+      ],
+      [
+       89.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "box": [
+      10,
+      310,
+      8
+     ],
+     "at": [
+      -113.5,
+      155.0,
+      4.0
+     ],
+     "color": "#8d9196"
+    },
+    {
+     "box": [
+      10,
+      310,
+      8
+     ],
+     "at": [
+      113.5,
+      155.0,
+      4.0
+     ],
+     "color": "#8d9196"
+    },
+    {
+     "box": [
+      110,
+      8,
+      14
+     ],
+     "round": 3,
+     "at": [
+      0,
+      -3,
+      100
+     ],
+     "color": "#2b2b2d",
+     "finish": "matte"
+    }
+   ]
+  },
+  {
+   "id": "basket_right",
+   "name": "Pull-out wire basket",
+   "kind": "buy",
+   "buy": "Pull-out wire basket on floor runners, 270 wide x 310 deep x 120 high",
+   "material": "chromed steel wire",
+   "color": "#c9ccd0",
+   "grams": 900,
+   "at": [
+    140,
+    5,
+    0
+   ],
+   "joints": [
+    "basket_right_slide"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       1.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       -133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       10
+      ]
+     ],
+     "d": 4
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       118
+      ],
+      [
+       133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       118
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       118
+      ],
+      [
+       -133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       118
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 5
+    },
+    {
+     "tube": [
+      [
+       -114.0,
+       1.5,
+       10
+      ],
+      [
+       -114.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -95.0,
+       1.5,
+       10
+      ],
+      [
+       -95.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -76.0,
+       1.5,
+       10
+      ],
+      [
+       -76.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -57.0,
+       1.5,
+       10
+      ],
+      [
+       -57.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -38.0,
+       1.5,
+       10
+      ],
+      [
+       -38.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -19.0,
+       1.5,
+       10
+      ],
+      [
+       -19.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       1.5,
+       10
+      ],
+      [
+       0.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       19.0,
+       1.5,
+       10
+      ],
+      [
+       19.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       38.0,
+       1.5,
+       10
+      ],
+      [
+       38.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       57.0,
+       1.5,
+       10
+      ],
+      [
+       57.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       76.0,
+       1.5,
+       10
+      ],
+      [
+       76.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       95.0,
+       1.5,
+       10
+      ],
+      [
+       95.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       114.0,
+       1.5,
+       10
+      ],
+      [
+       114.0,
+       308.5,
+       10
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       1.5,
+       10
+      ],
+      [
+       -133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       1.5,
+       10
+      ],
+      [
+       133.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       52.666666666666664,
+       10
+      ],
+      [
+       -133.5,
+       52.666666666666664,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       52.666666666666664,
+       10
+      ],
+      [
+       133.5,
+       52.666666666666664,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       103.83333333333333,
+       10
+      ],
+      [
+       -133.5,
+       103.83333333333333,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       103.83333333333333,
+       10
+      ],
+      [
+       133.5,
+       103.83333333333333,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       155.0,
+       10
+      ],
+      [
+       -133.5,
+       155.0,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       155.0,
+       10
+      ],
+      [
+       133.5,
+       155.0,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       206.16666666666666,
+       10
+      ],
+      [
+       -133.5,
+       206.16666666666666,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       206.16666666666666,
+       10
+      ],
+      [
+       133.5,
+       206.16666666666666,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       257.33333333333337,
+       10
+      ],
+      [
+       -133.5,
+       257.33333333333337,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       257.33333333333337,
+       10
+      ],
+      [
+       133.5,
+       257.33333333333337,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -133.5,
+       308.5,
+       10
+      ],
+      [
+       -133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       133.5,
+       308.5,
+       10
+      ],
+      [
+       133.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -89.0,
+       1.5,
+       10
+      ],
+      [
+       -89.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -89.0,
+       308.5,
+       10
+      ],
+      [
+       -89.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -44.5,
+       1.5,
+       10
+      ],
+      [
+       -44.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       -44.5,
+       308.5,
+       10
+      ],
+      [
+       -44.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       1.5,
+       10
+      ],
+      [
+       0.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       0.0,
+       308.5,
+       10
+      ],
+      [
+       0.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       44.5,
+       1.5,
+       10
+      ],
+      [
+       44.5,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       44.5,
+       308.5,
+       10
+      ],
+      [
+       44.5,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       89.0,
+       1.5,
+       10
+      ],
+      [
+       89.0,
+       1.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "tube": [
+      [
+       89.0,
+       308.5,
+       10
+      ],
+      [
+       89.0,
+       308.5,
+       118
+      ]
+     ],
+     "d": 3
+    },
+    {
+     "box": [
+      10,
+      310,
+      8
+     ],
+     "at": [
+      -113.5,
+      155.0,
+      4.0
+     ],
+     "color": "#8d9196"
+    },
+    {
+     "box": [
+      10,
+      310,
+      8
+     ],
+     "at": [
+      113.5,
+      155.0,
+      4.0
+     ],
+     "color": "#8d9196"
+    },
+    {
+     "box": [
+      110,
+      8,
+      14
+     ],
+     "round": 3,
+     "at": [
+      0,
+      -3,
+      100
+     ],
+     "color": "#2b2b2d",
+     "finish": "matte"
+    }
+   ]
+  },
+  {
+   "id": "turntable",
+   "name": "Lazy Susan turntable",
+   "kind": "buy",
+   "buy": "Lazy Susan turntable, 300 mm diameter, non-slip top",
+   "material": "ABS plastic",
+   "color": "#eceae4",
+   "grams": 450,
+   "at": [
+    -135,
+    165,
+    328
+   ],
+   "joints": [
+    "turntable_spin"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      200,
+      6
+     ],
+     "at": [
+      0,
+      0,
+      3
+     ],
+     "color": "#9a9da1"
+    },
+    {
+     "cylinder": [
+      300,
+      12
+     ],
+     "at": [
+      0,
+      0,
+      12
+     ]
+    },
+    {
+     "cylinder": [
+      270,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      18.3
+     ],
+     "color": "#d6d3cb"
+    }
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "door_left_swing",
+   "type": "turn",
+   "origin": [
+    -308,
+    0,
+    -18
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -115,
+    0
+   ],
+   "value": -105,
+   "moves": "door_left"
+  },
+  {
+   "name": "door_right_swing",
+   "type": "turn",
+   "origin": [
+    308,
+    0,
+    -18
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    0,
+    115
+   ],
+   "value": 105,
+   "moves": "door_right"
+  },
+  {
+   "name": "basket_left_slide",
+   "type": "slide",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": [
+    0,
+    250
+   ],
+   "value": 0
+  },
+  {
+   "name": "basket_right_slide",
+   "type": "slide",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": [
+    0,
+    250
+   ],
+   "value": 0
+  },
+  {
+   "name": "turntable_spin",
+   "type": "turn",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -135,
+    165,
+    328
+   ],
+   "value": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "flour",
+   "name": "Flour",
+   "on": "basket_left",
+   "at": [
+    -62,
+    250,
+    11.5
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       -36.8,
+       0
+      ],
+      [
+       36.8,
+       0
+      ],
+      [
+       40.0,
+       16.3
+      ],
+      [
+       40.0,
+       68.0
+      ],
+      [
+       28.8,
+       100.6
+      ],
+      [
+       5.6,
+       122.4
+      ],
+      [
+       4.0,
+       136.0
+      ],
+      [
+       -4.0,
+       136.0
+      ],
+      [
+       -5.6,
+       122.4
+      ],
+      [
+       -28.8,
+       100.6
+      ],
+      [
+       -40.0,
+       68.0
+      ],
+      [
+       -40.0,
+       16.3
+      ]
+     ],
+     "width": 120.0,
+     "color": "#4a9bc4",
+     "finish": "matte",
+     "turn": [
+      0,
+      0,
+      90.0
+     ]
+    },
+    {
+     "tube": [
+      [
+       -60.0,
+       0,
+       136.0
+      ],
+      [
+       60.0,
+       0,
+       136.0
+      ]
+     ],
+     "d": 40.0,
+     "color": "#428bb0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      26.4,
+      49.6,
+      40.0
+     ],
+     "round": 3.0,
+     "at": [
+      0,
+      0,
+      136.0
+     ],
+     "color": "#d8d8d4",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      96.0,
+      40.8,
+      0.8
+     ],
+     "round": 2.0,
+     "color": "#e9f3f7",
+     "finish": "matte",
+     "text": "Flour",
+     "ink": "#28556b",
+     "at": [
+      0,
+      -40.5,
+      42.2
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      96.0,
+      6.1,
+      0.8
+     ],
+     "at": [
+      0,
+      -40.5,
+      15.6
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ],
+     "color": "#9bc8de",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "squeeze",
+   "name": "Squeeze bottle",
+   "on": "basket_left",
+   "at": [
+    72,
+    255,
+    11.5
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       27.0,
+       0
+      ],
+      [
+       30.0,
+       8.0
+      ],
+      [
+       30.0,
+       120.0
+      ],
+      [
+       24.0,
+       140.0
+      ],
+      [
+       10.8,
+       168.0
+      ],
+      [
+       10.8,
+       182.0
+      ],
+      [
+       0,
+       182.0
+      ]
+     ],
+     "color": "#f3eecb",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      61.0,
+      60.0
+     ],
+     "at": [
+      0,
+      0,
+      72.0
+     ],
+     "color": "#3b4a5c",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      61.4,
+      9.0
+     ],
+     "at": [
+      0,
+      0,
+      72.0
+     ],
+     "color": "#d26f55"
+    },
+    {
+     "lathe": [
+      [
+       0,
+       182.0
+      ],
+      [
+       14.0,
+       182.0
+      ],
+      [
+       14.0,
+       188.0
+      ],
+      [
+       2.5,
+       200.0
+      ],
+      [
+       0,
+       200.0
+      ]
+     ],
+     "color": "#c23b32",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "smalljar",
+   "name": "Small jar",
+   "on": "basket_left",
+   "at": [
+    -60,
+    90,
+    11.5
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       32.2,
+       0
+      ],
+      [
+       35.0,
+       6.0
+      ],
+      [
+       35.0,
+       77.1
+      ],
+      [
+       28.7,
+       92.0
+      ],
+      [
+       28.7,
+       94.0
+      ]
+     ],
+     "wall": 3.0,
+     "color": "#eef4f2",
+     "finish": "glass"
+    },
+    {
+     "cylinder": [
+      63.0,
+      73.3
+     ],
+     "at": [
+      0,
+      0,
+      40.7
+     ],
+     "color": "#5a1f1a",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      71.0,
+      33.0
+     ],
+     "at": [
+      0,
+      0,
+      41.8
+     ],
+     "color": "#ebe4e3",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      71.4,
+      5.5
+     ],
+     "at": [
+      0,
+      0,
+      41.8
+     ],
+     "color": "#a48381"
+    },
+    {
+     "cylinder": [
+      62.3,
+      16.0
+     ],
+     "at": [
+      0,
+      0,
+      102.0
+     ],
+     "color": "#2b2b2d",
+     "finish": "metal"
+    }
+   ]
+  },
+  {
+   "id": "croutons",
+   "name": "Croutons",
+   "on": "basket_right",
+   "at": [
+    0,
+    255,
+    11.5
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       -32.2,
+       0
+      ],
+      [
+       32.2,
+       0
+      ],
+      [
+       35.0,
+       24.0
+      ],
+      [
+       35.0,
+       100.0
+      ],
+      [
+       25.2,
+       148.0
+      ],
+      [
+       4.9,
+       180.0
+      ],
+      [
+       3.5,
+       200.0
+      ],
+      [
+       -3.5,
+       200.0
+      ],
+      [
+       -4.9,
+       180.0
+      ],
+      [
+       -25.2,
+       148.0
+      ],
+      [
+       -35.0,
+       100.0
+      ],
+      [
+       -35.0,
+       24.0
+      ]
+     ],
+     "width": 160.0,
+     "color": "#dfe8cf",
+     "finish": "gloss",
+     "turn": [
+      0,
+      0,
+      90.0
+     ]
+    },
+    {
+     "box": [
+      160.0,
+      8.4,
+      18.0
+     ],
+     "at": [
+      0,
+      0,
+      191.0
+     ],
+     "color": "#b6bea9",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      128.0,
+      60.0,
+      0.8
+     ],
+     "round": 2.0,
+     "color": "#64685d",
+     "finish": "matte",
+     "text": "Croutons",
+     "ink": "#ffffff",
+     "at": [
+      0,
+      -35.5,
+      62.0
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      128.0,
+      9.0,
+      0.8
+     ],
+     "at": [
+      0,
+      -35.5,
+      23.0
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ],
+     "color": "#cd6d56",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "redsauce",
+   "name": "Red sauce",
+   "on": "basket_right",
+   "at": [
+    -70,
+    130,
+    11.5
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       36.0,
+       0
+      ],
+      [
+       40.0,
+       8.0
+      ],
+      [
+       40.0,
+       132.0
+      ],
+      [
+       32.0,
+       154.0
+      ],
+      [
+       14.4,
+       184.8
+      ],
+      [
+       14.4,
+       202.0
+      ],
+      [
+       0,
+       202.0
+      ]
+     ],
+     "color": "#a8281e",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      81.0,
+      66.0
+     ],
+     "at": [
+      0,
+      0,
+      79.2
+     ],
+     "color": "#f4e5e4",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      81.4,
+      9.9
+     ],
+     "at": [
+      0,
+      0,
+      79.2
+     ],
+     "color": "#cf8883"
+    },
+    {
+     "cylinder": [
+      36.0,
+      18.0
+     ],
+     "at": [
+      0,
+      0,
+      211.0
+     ],
+     "color": "#2e7d3a",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "cupsshort",
+   "name": "Red cups",
+   "on": "basket_right",
+   "at": [
+    60,
+    110,
+    11.5
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       33.0,
+       0
+      ],
+      [
+       48.5,
+       136.0
+      ],
+      [
+       0,
+       136.0
+      ]
+     ],
+     "color": "#b3263a",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      99.6,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      138.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      98.0,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      131.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      96.5,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      124.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      94.9,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      117.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      93.4,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      110.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      91.8,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      103.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      90.3,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      96.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      88.7,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      89.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      87.2,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      82.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      85.6,
+      3.2
+     ],
+     "at": [
+      0,
+      0,
+      75.0
+     ],
+     "color": "#c96775",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      94.0,
+      1.0
+     ],
+     "at": [
+      0,
+      0,
+      140.2
+     ],
+     "color": "#50111a"
+    }
+   ]
+  },
+  {
+   "id": "mulljar",
+   "name": "Mulling spices",
+   "on": "turntable",
+   "at": [
+    0,
+    85,
+    18.6
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       36.8,
+       0
+      ],
+      [
+       40.0,
+       6.0
+      ],
+      [
+       40.0,
+       101.7
+      ],
+      [
+       32.8,
+       122.0
+      ],
+      [
+       32.8,
+       124.0
+      ]
+     ],
+     "wall": 3.0,
+     "color": "#eef4f2",
+     "finish": "glass"
+    },
+    {
+     "cylinder": [
+      73.0,
+      96.7
+     ],
+     "at": [
+      0,
+      0,
+      52.4
+     ],
+     "color": "#b8875a",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      81.0,
+      42.0
+     ],
+     "at": [
+      0,
+      0,
+      53.2
+     ],
+     "color": "#f6f0eb",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      81.4,
+      7.0
+     ],
+     "at": [
+      0,
+      0,
+      53.2
+     ],
+     "color": "#d7bda4"
+    },
+    {
+     "cylinder": [
+      71.2,
+      16.0
+     ],
+     "at": [
+      0,
+      0,
+      132.0
+     ],
+     "color": "#b99a3c",
+     "finish": "metal"
+    }
+   ]
+  },
+  {
+   "id": "darkjar",
+   "name": "Dark jar",
+   "on": "turntable",
+   "at": [
+    -74,
+    -42,
+    18.6
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       36.8,
+       0
+      ],
+      [
+       40.0,
+       6.0
+      ],
+      [
+       40.0,
+       85.3
+      ],
+      [
+       32.8,
+       102.0
+      ],
+      [
+       32.8,
+       104.0
+      ]
+     ],
+     "wall": 3.0,
+     "color": "#eef4f2",
+     "finish": "glass"
+    },
+    {
+     "cylinder": [
+      73.0,
+      81.1
+     ],
+     "at": [
+      0,
+      0,
+      44.6
+     ],
+     "color": "#3a2a22",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      81.0,
+      36.0
+     ],
+     "at": [
+      0,
+      0,
+      45.6
+     ],
+     "color": "#e7e5e4",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      81.4,
+      6.0
+     ],
+     "at": [
+      0,
+      0,
+      45.6
+     ],
+     "color": "#928985"
+    },
+    {
+     "cylinder": [
+      71.2,
+      16.0
+     ],
+     "at": [
+      0,
+      0,
+      112.0
+     ],
+     "color": "#2b2b2d",
+     "finish": "metal"
+    }
+   ]
+  },
+  {
+   "id": "bakpow",
+   "name": "Baking powder",
+   "on": "turntable",
+   "at": [
+    74,
+    -42,
+    18.6
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      70.0,
+      87.0
+     ],
+     "at": [
+      0,
+      0,
+      43.5
+     ],
+     "color": "#f3efe6",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      71.2,
+      43.7
+     ],
+     "at": [
+      0,
+      0,
+      42.8
+     ],
+     "color": "#3b4a5c",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      71.6,
+      6.7
+     ],
+     "at": [
+      0,
+      0,
+      42.8
+     ],
+     "color": "#d26f5c",
+     "finish": "gloss"
+    },
+    {
+     "cylinder": [
+      72.4,
+      8.0
+     ],
+     "at": [
+      0,
+      0,
+      91.0
+     ],
+     "color": "#c9ccd0",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      56.0,
+      0.8
+     ],
+     "at": [
+      0,
+      0,
+      95.4
+     ],
+     "color": "#dfe2e6",
+     "finish": "metal"
+    }
+   ]
+  },
+  {
+   "id": "pita",
+   "name": "Pita chips",
+   "on": "cabinet",
+   "at": [
+    -190,
+    285,
+    511
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       -32.2,
+       0
+      ],
+      [
+       32.2,
+       0
+      ],
+      [
+       35.0,
+       30.0
+      ],
+      [
+       35.0,
+       125.0
+      ],
+      [
+       25.2,
+       185.0
+      ],
+      [
+       4.9,
+       225.0
+      ],
+      [
+       3.5,
+       250.0
+      ],
+      [
+       -3.5,
+       250.0
+      ],
+      [
+       -4.9,
+       225.0
+      ],
+      [
+       -25.2,
+       185.0
+      ],
+      [
+       -35.0,
+       125.0
+      ],
+      [
+       -35.0,
+       30.0
+      ]
+     ],
+     "width": 160.0,
+     "color": "#4d8fd0",
+     "finish": "gloss",
+     "turn": [
+      0,
+      0,
+      90.0
+     ]
+    },
+    {
+     "box": [
+      160.0,
+      8.4,
+      22.5
+     ],
+     "at": [
+      0,
+      0,
+      238.8
+     ],
+     "color": "#3f75aa",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      128.0,
+      75.0,
+      0.8
+     ],
+     "round": 2.0,
+     "color": "#e9f1f9",
+     "finish": "matte",
+     "text": "Pita chips",
+     "ink": "#2a4e72",
+     "at": [
+      0,
+      -35.5,
+      77.5
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      128.0,
+      11.2,
+      0.8
+     ],
+     "at": [
+      0,
+      -35.5,
+      28.8
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ],
+     "color": "#9dc1e5",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "Potato chips",
+   "on": "cabinet",
+   "at": [
+    20,
+    280,
+    511
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       -36.8,
+       0
+      ],
+      [
+       36.8,
+       0
+      ],
+      [
+       40.0,
+       28.8
+      ],
+      [
+       40.0,
+       120.0
+      ],
+      [
+       28.8,
+       177.6
+      ],
+      [
+       5.6,
+       216.0
+      ],
+      [
+       4.0,
+       240.0
+      ],
+      [
+       -4.0,
+       240.0
+      ],
+      [
+       -5.6,
+       216.0
+      ],
+      [
+       -28.8,
+       177.6
+      ],
+      [
+       -40.0,
+       120.0
+      ],
+      [
+       -40.0,
+       28.8
+      ]
+     ],
+     "width": 200.0,
+     "color": "#e59aa6",
+     "finish": "gloss",
+     "turn": [
+      0,
+      0,
+      90.0
+     ]
+    },
+    {
+     "box": [
+      200.0,
+      9.6,
+      21.6
+     ],
+     "at": [
+      0,
+      0,
+      229.2
+     ],
+     "color": "#bb7e88",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      160.0,
+      72.0,
+      0.8
+     ],
+     "round": 2.0,
+     "color": "#67454a",
+     "finish": "matte",
+     "text": "Potato chips",
+     "ink": "#ffffff",
+     "at": [
+      0,
+      -40.5,
+      74.4
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      160.0,
+      10.8,
+      0.8
+     ],
+     "at": [
+      0,
+      -40.5,
+      27.6
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ],
+     "color": "#cf5a4c",
+     "finish": "gloss"
+    }
+   ]
+  },
+  {
+   "id": "crackers",
+   "name": "Crackers",
+   "on": "cabinet",
+   "at": [
+    190,
+    200,
+    511
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       -27.6,
+       0
+      ],
+      [
+       27.6,
+       0
+      ],
+      [
+       30.0,
+       18.0
+      ],
+      [
+       30.0,
+       75.0
+      ],
+      [
+       21.6,
+       111.0
+      ],
+      [
+       4.2,
+       135.0
+      ],
+      [
+       3.0,
+       150.0
+      ],
+      [
+       -3.0,
+       150.0
+      ],
+      [
+       -4.2,
+       135.0
+      ],
+      [
+       -21.6,
+       111.0
+      ],
+      [
+       -30.0,
+       75.0
+      ],
+      [
+       -30.0,
+       18.0
+      ]
+     ],
+     "width": 100.0,
+     "color": "#e9e3d2",
+     "finish": "matte",
+     "turn": [
+      0,
+      0,
+      90.0
+     ]
+    },
+    {
+     "box": [
+      100.0,
+      7.2,
+      13.5
+     ],
+     "at": [
+      0,
+      0,
+      143.2
+     ],
+     "color": "#bfbaac",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      80.0,
+      45.0,
+      0.8
+     ],
+     "round": 2.0,
+     "color": "#68665e",
+     "finish": "matte",
+     "text": "Crackers",
+     "ink": "#ffffff",
+     "at": [
+      0,
+      -30.5,
+      46.5
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      80.0,
+      6.8,
+      0.8
+     ],
+     "at": [
+      0,
+      -30.5,
+      17.2
+     ],
+     "turn": [
+      90.0,
+      0,
+      0
+     ],
+     "color": "#d06c57",
+     "finish": "gloss"
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "from": [
+   14.0,
+   9.0
+  ],
+  "at": [
+   0,
+   -120.0,
+   380.0
+  ],
+  "span": 1700.0
+ },
+ "scenes": [
+  {
+   "title": "Fetch the small jar",
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 1.4,
+     "joint": "basket_left_slide",
+     "to": 250
+    },
+    {
+     "t": 2.2,
+     "for": 1.6,
+     "item": "smalljar",
+     "to": [
+      -200,
+      -420,
+      420
+     ],
+     "lift": 60
+    },
+    {
+     "t": 4.2,
+     "for": 1.4,
+     "joint": "basket_left_slide",
+     "to": 0
+    }
+   ]
+  }
+ ],
+ "build": {
+  "about": "Two baskets on the floor, one turntable on the middle shelf",
+  "tools": [
+   "Tape measure",
+   "Pencil",
+   "Drill",
+   "Screwdriver"
+  ],
+  "before": [
+   {
+    "title": "Measure the bottom bay",
+    "note": "You need 580 mm between the sides and 330 mm front to back.\nCheck the door hinges do not stick into the opening."
+   }
+  ],
+  "buy": [
+   {
+    "name": "Wood screws, 3.5 x 16 mm",
+    "count": 16,
+    "note": "For the basket runners"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Empty the cabinet",
+    "note": "Leave both shelves on their pegs.",
+    "adds": [
+     "cabinet",
+     "shelf_low",
+     "shelf_high",
+     "door_left",
+     "door_right"
+    ]
+   },
+   {
+    "title": "Fit the left basket",
+    "note": "Screw its runners to the cabinet floor, 5 mm in from the front edge and 15 mm from the left side.",
+    "adds": [
+     "basket_left"
+    ]
+   },
+   {
+    "title": "Fit the right basket",
+    "note": "Leave 10 mm between the two baskets so they pass each other.",
+    "adds": [
+     "basket_right"
+    ]
+   },
+   {
+    "title": "Set the turntable on the middle shelf",
+    "note": "On the left, centred front to back. Nothing on it may be taller than 145 mm.",
+    "adds": [
+     "turntable"
+    ]
+   }
+  ]
+ }
+}
