@@ -294,8 +294,10 @@ function renderPanels() {
   // --- View ---
   const v = $('p-view'); v.replaceChildren();
   if (d.stats) {
-    const lab = { fit: 'items fit', grab: 'grab-ready', floor: 'of shelf floor used' };
-    v.append(el('div', { className: 'chips' }, ...Object.entries(d.stats).map(([k, val]) => el('span', {}, el('b', { textContent: val }), ' ' + (lab[k] || k)))));
+    // a bare number or percentage gets the pantry wording; anything else already says what it counts
+    const num = x => /^[\d.]+%?$/.test(String(x).trim());
+    const lab = { fit: x => num(x) ? 'items fit' : 'fit', grab: x => num(x) ? 'grab-ready' : 'to reach in', floor: x => num(x) ? 'of shelf floor used' : 'footprint' };
+    v.append(el('div', { className: 'chips' }, ...Object.entries(d.stats).map(([k, val]) => el('span', {}, el('b', { textContent: val }), ' ' + (lab[k] ? lab[k](val) : k)))));
   }
   if (d.about) v.append(el('p', { textContent: d.about }));
   if (d.scenes?.length) v.append(el('h2', { textContent: 'Scenes' }), el('div', { className: 'row' }, ...d.scenes.map(sc => el('button', { className: 'btn primary', type: 'button', textContent: '▶ ' + sc.title, onclick: () => playScene(sc) }))));
@@ -355,7 +357,7 @@ function toast(msg, ms = 3500) { const t = $('toast'); t.textContent = msg; t.st
 function renderList(active) {
   requestAnimationFrame(() => document.querySelector('#list button[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
   $('list').replaceChildren(...designs.map(d => el('li', {}, el('button', { type: 'button', ariaCurrent: String(d === active), onclick: () => select(d) }, d.title,
-    el('small', { textContent: d.stats ? [d.stats.fit && d.stats.fit + ' items fit', d.stats.grab && d.stats.grab + ' grab-ready', d.stats.floor && d.stats.floor + ' floor'].filter(Boolean).join(' · ') : (d.note || '') })))));
+    el('small', { textContent: d.stats ? [d.stats.fit && d.stats.fit + (/^[\d.]+$/.test(d.stats.fit) ? ' items fit' : ''), d.stats.grab && d.stats.grab + ' grab-ready', d.stats.floor && d.stats.floor + (/%$/.test(d.stats.floor) ? ' floor' : '')].filter(Boolean).join(' · ') : (d.note || '') })))));
 }
 async function select(d) {
   active = d; renderList(d);

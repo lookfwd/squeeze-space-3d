@@ -32,7 +32,7 @@ python3 tools/validate.py my-idea.pantry.json
 | `title` | yes | shown over the view and in the list |
 | `parts` | yes | list; see section 3 |
 | `about` | | one line under the title in the View tab |
-| `stats` | | object of short strings shown as chips, written by you, not computed: `fit` is how many of the groceries the design holds, `grab` how many can be taken without moving another item first, `floor` the share of shelf floor covered. `fit`, `grab` and `floor` get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written |
+| `stats` | | object of short strings shown as chips, written by you, not computed (a bare number or percentage gets the wording shown here; write units in the value, such as `"14 capsules"`, and it is shown as written): `fit` is how many of the groceries the design holds, `grab` how many can be taken without moving another item first, `floor` the share of shelf floor covered. `fit`, `grab` and `floor` get the labels "items fit", "grab-ready", "of shelf floor used"; any other key is shown as written |
 | `caution` | | a sentence shown in orange, for anything that could hurt someone |
 | `meshes` | | object; see section 5 |
 | `joints` | | list; see section 6 |

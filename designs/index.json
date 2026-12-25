@@ -106,5 +106,23 @@
    "fit": "19",
    "grab": "13"
   }
+ },
+ {
+  "key": "capsule-carousel",
+  "file": "12-capsule-carousel.pantry.json",
+  "title": "12. Capsule carousel",
+  "stats": {
+   "fit": "14 capsules",
+   "floor": "457 x 406 mm"
+  }
+ },
+ {
+  "key": "ceiling-capsule-loop",
+  "file": "13-ceiling-capsule-loop.pantry.json",
+  "title": "13. Ceiling capsule loop",
+  "stats": {
+   "fit": "58 capsules",
+   "floor": "1 joist bay"
+  }
  }
 ]
